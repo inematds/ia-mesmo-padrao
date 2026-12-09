@@ -1,0 +1,1 @@
+@kit/PADRAO.md

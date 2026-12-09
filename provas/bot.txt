@@ -1,0 +1,4 @@
+Serviço: Portal de aulas
+Janela: terça, das 19h às 20h BRT
+Impacto: Aulas já abertas seguem disponíveis, mas novos acessos podem falhar.
+Próximo passo: Acompanhe as atualizações pela página de status.
