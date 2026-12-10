@@ -289,7 +289,8 @@
 .passos li.on.ok .v{color:var(--ok)}
 .passos li.on.mal{border-color:var(--bad);background:var(--badbg)}.passos li.on.mal .v{color:var(--bad)}
 .scan[data-anim].fim .veredito{opacity:1}
-.publicos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.publicos{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.publicos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.publicos{grid-template-columns:1fr}}
 </style>
 </head>
@@ -315,7 +316,8 @@
 </div></div></section>
 <section id="quem"><div class="wrap"><p class="kicker">Who it's for</p><h2>Do you already send requests through more than one channel?</h2>
   <div class="publicos"><article class="pub"><img class="quem-img" src="../assets/quem-pedidos.jpg" alt="A phone and a laptop side by side." loading="lazy" width="760" height="507"><h3>You switch between the terminal and your phone</h3><p>You start one request on your computer and send the next through the bot. You want to find the information you expect in either response.</p><p class="usa">Use the shared rule.</p></article>
-  <article class="pub"><img class="quem-img" src="../assets/quem-equipe.jpg" alt="Folders organized using the same checklist." loading="lazy" width="760" height="507"><h3>You coordinate a team or an automated workflow</h3><p>You already have a delivery format that works and want your tools to follow the same criteria, even when someone switches models.</p><p class="usa">Run the check before delivery.</p></article></div>
+  <article class="pub"><img class="quem-img" src="../assets/quem-equipe.jpg" alt="Folders organized using the same checklist." loading="lazy" width="760" height="507"><h3>You coordinate a team or an automated workflow</h3><p>You already have a delivery format that works and want your tools to follow the same criteria, even when someone switches models.</p><p class="usa">Run the check before delivery.</p></article>
+  <article class="pub"><img class="quem-img" src="../assets/quem-revisa.jpg" alt="A magnifying glass over a checklist with one line marked in red." loading="lazy" width="760" height="507"><h3>You review and approve deliveries</h3><p>You don't write or code, but you answer for what goes out. You want to know who delivered each piece, under which rule, and whether anyone skipped the check.</p><p class="usa">Use the audit.</p></article></div>
 </div></section>
 <section id="passos"><div class="wrap">
   <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="A document, two terminals, a phone, a checklist and a delivery notification." loading="lazy" width="1400" height="788"></figure>

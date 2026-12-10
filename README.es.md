@@ -1,6 +1,6 @@
-# IA con un Mismo Estándar — Claude, Codex y bot juntos
+# La IA con un solo estándar — Claude, Codex y bot juntos
 
-[![IA con un Mismo Estándar](guia/assets/banner-es.jpg)](https://inematds.github.io/ia-mesmo-padrao/guia/es/)
+[![La IA con un solo estándar](guia/assets/banner-es.jpg)](https://inematds.github.io/ia-mesmo-padrao/guia/es/)
 
 [Português](README.md) · [English](README.en.md) · Español
 

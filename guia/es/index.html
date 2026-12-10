@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IA con un Mismo Estándar — Claude, Codex y bot juntos</title>
+<title>La IA con un solo estándar — Claude, Codex y bot juntos</title>
 <meta name="description" content="Haz que Claude, Codex y el bot trabajen juntos: una regla, un freno en el push y el mismo gancho en los comandos, con una verificación que aplica el mismo criterio.">
-<meta property="og:title" content="IA con un Mismo Estándar — Claude, Codex y bot juntos">
+<meta property="og:title" content="La IA con un solo estándar — Claude, Codex y bot juntos">
 <meta property="og:description" content="¿Cada IA entrega a su manera? Una de ellas olvida la regla. Una regla, un freno.">
 <link rel="canonical" href="https://inematds.github.io/ia-mesmo-padrao/guia/es/">
 <meta property="og:image" content="https://inematds.github.io/ia-mesmo-padrao/guia/assets/banner-es.jpg">
@@ -289,21 +289,22 @@
 .passos li.on.ok .v{color:var(--ok)}
 .passos li.on.mal{border-color:var(--bad);background:var(--badbg)}.passos li.on.mal .v{color:var(--bad)}
 .scan[data-anim].fim .veredito{opacity:1}
-.publicos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.publicos{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.publicos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.publicos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="topo"><div class="wrap">
-  <span class="marca"><a class="logo" href="#top">IA con un Mismo Estándar</a> <span class="sep" aria-hidden="true">|</span> <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a> <span class="sep" aria-hidden="true">-</span> <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a></span>
+  <span class="marca"><a class="logo" href="#top">La IA con un solo estándar</a> <span class="sep" aria-hidden="true">|</span> <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a> <span class="sep" aria-hidden="true">-</span> <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a></span>
   <nav class="menu" aria-label="Secciones"><a href="#passos">Cómo funciona</a><a href="#importantes">Preguntas clave</a><a href="#comecar">En la práctica</a><a href="#prova">Resultados</a></nav>
   <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./" aria-current="true">ES</a></span>
 </div></div>
 <header class="hero" id="top"><div class="wrap">
-  <div class="h-top"><h1><span class="marcao"><span class="nm">IA con un Mismo Estándar</span> <span class="esp">Claude, Codex y bot juntos</span></span><span class="vh">. </span>
+  <div class="h-top"><h1><span class="marcao"><span class="nm">La IA con un solo estándar</span> <span class="esp">Claude, Codex y bot juntos</span></span><span class="vh">. </span>
   <span class="manchete"><span class="l">¿Cada IA entrega a su manera?</span> <span class="l">Una de ellas olvida la regla.</span> <span class="l"><em>Una regla, un freno.</em></span></span></h1>
   <p class="lead">Escribe la regla una sola vez. Antes de cada envío, una verificación frena lo que salió fuera del estándar, y un control antes de cada comando impide atajos. El 9 de diciembre de 2026, en INEMA, la regla correcta no impidió que Codex publicara 7 guías fuera del estándar, y cada una tuvo que rehacerse. Con el freno, Claude, Codex y el bot entregan con el mismo criterio.</p></div>
-  <figure class="f2"><img src="../assets/banner-es.jpg" alt="IA con un Mismo Estándar. Claude, Codex y bot juntos." width="1400" height="788"></figure>
+  <figure class="f2"><img src="../assets/banner-es.jpg" alt="La IA con un solo estándar. Claude, Codex y bot juntos." width="1400" height="788"></figure>
   <div class="h-bot"><div class="cta"><a class="btn" href="#comecar">Copiar la solicitud y empezar</a><a class="btn ghost" href="#passos">Ver cómo funciona</a></div>
   <ul class="fatos"><li>● Kit gratuito y abierto.</li><li>● Prueba local con un aviso ficticio.</li><li>● 22 comprobaciones automatizadas en el kit.</li></ul></div>
   <figure class="f1"><img src="../assets/hero.jpg" alt="Dos terminales y un celular convergen en una hoja de verificación." width="1100" height="619"></figure>
@@ -315,7 +316,8 @@
 </div></div></section>
 <section id="quem"><div class="wrap"><p class="kicker">Para quién</p><h2>¿Ya pides trabajo por más de un canal?</h2>
   <div class="publicos"><article class="pub"><img class="quem-img" src="../assets/quem-pedidos.jpg" alt="Un celular y una computadora portátil uno al lado del otro." loading="lazy" width="760" height="507"><h3>Alternas entre la terminal y el celular</h3><p>Empiezas una solicitud en la computadora y haces la siguiente a través del bot. Quieres poder leer la respuesta y encontrar la información de siempre.</p><p class="usa">Usa la regla compartida.</p></article>
-  <article class="pub"><img class="quem-img" src="../assets/quem-equipe.jpg" alt="Carpetas organizadas según la misma lista de verificación." loading="lazy" width="760" height="507"><h3>Coordinas un equipo o una automatización</h3><p>Ya tienes un formato de entrega que funciona y quieres que las herramientas sigan los mismos criterios, incluso cuando alguien cambia el modelo.</p><p class="usa">Haz la comprobación antes de entregar.</p></article></div>
+  <article class="pub"><img class="quem-img" src="../assets/quem-equipe.jpg" alt="Carpetas organizadas según la misma lista de verificación." loading="lazy" width="760" height="507"><h3>Coordinas un equipo o una automatización</h3><p>Ya tienes un formato de entrega que funciona y quieres que las herramientas sigan los mismos criterios, incluso cuando alguien cambia el modelo.</p><p class="usa">Haz la comprobación antes de entregar.</p></article>
+  <article class="pub"><img class="quem-img" src="../assets/quem-revisa.jpg" alt="Una lupa sobre una lista de verificación con una línea marcada en rojo." loading="lazy" width="760" height="507"><h3>Revisas y apruebas las entregas</h3><p>No escribes ni programas, pero respondes por lo que sale. Quieres saber quién entregó cada cosa, con qué regla y si alguien se saltó la verificación.</p><p class="usa">Usa la auditoría.</p></article></div>
 </div></section>
 <section id="passos"><div class="wrap">
   <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="Documento, dos terminales, celular, lista de verificación y aviso de entrega." loading="lazy" width="1400" height="788"></figure>
@@ -376,7 +378,7 @@
 </div></div></section>
 <section class="fecho"><div class="wrap"><h2>¿Qué regla ya olvidó alguna de tus IAs?</h2><p>El kit es gratis en <a href="https://inema.club">inema.club</a>, directamente en internet.</p><div class="cta"><a class="btn" href="#comecar">Copiar la solicitud y empezar</a></div></div></section>
 </main>
-<footer><div class="wrap"><nav aria-label="Pie de página"><span>IA con un Mismo Estándar · INEMA</span><a class="inema" href="https://inema.club">INEMA.CLUB</a><a href="https://github.com/inematds/ia-mesmo-padrao">GitHub</a></nav><button class="tema" id="tema" type="button">Tema claro</button></div></footer>
+<footer><div class="wrap"><nav aria-label="Pie de página"><span>La IA con un solo estándar · INEMA</span><a class="inema" href="https://inema.club">INEMA.CLUB</a><a href="https://github.com/inematds/ia-mesmo-padrao">GitHub</a></nav><button class="tema" id="tema" type="button">Tema claro</button></div></footer>
 <script>
 /* Textos da interface (traduzir nas versões en/ e es/) */
 var T={temaClaro:'Tema claro',temaEscuro:'Tema oscuro',copiado:'Copiado',avisoCopiado:'Solicitud copiada.',selecione:'Selecciona y copia el texto',pausar:'Pausar',repetir:'Repetir'};

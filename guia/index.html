@@ -289,7 +289,8 @@
 .passos li.on.ok .v{color:var(--ok)}
 .passos li.on.mal{border-color:var(--bad);background:var(--badbg)}.passos li.on.mal .v{color:var(--bad)}
 .scan[data-anim].fim .veredito{opacity:1}
-.publicos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.publicos{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.publicos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.publicos{grid-template-columns:1fr}}
 </style>
 </head>
@@ -315,7 +316,8 @@
 </div></div></section>
 <section id="quem"><div class="wrap"><p class="kicker">Para quem</p><h2>Você já pede trabalho em mais de um lugar?</h2>
   <div class="publicos"><article class="pub"><img class="quem-img" src="assets/quem-pedidos.jpg" alt="Celular e notebook lado a lado." loading="lazy" width="760" height="507"><h3>Você alterna entre terminal e celular</h3><p>Começa um pedido no computador e faz o seguinte pelo bot. Quer poder ler a resposta e encontrar as informações de sempre.</p><p class="usa">Use a regra compartilhada.</p></article>
-  <article class="pub"><img class="quem-img" src="assets/quem-equipe.jpg" alt="Pastas organizadas pela mesma lista de conferência." loading="lazy" width="760" height="507"><h3>Você coordena uma equipe ou automação</h3><p>Já tem um formato de entrega que funciona e quer que as ferramentas sigam os mesmos critérios, inclusive quando alguém troca o modelo.</p><p class="usa">Use a checagem antes de entregar.</p></article></div>
+  <article class="pub"><img class="quem-img" src="assets/quem-equipe.jpg" alt="Pastas organizadas pela mesma lista de conferência." loading="lazy" width="760" height="507"><h3>Você coordena uma equipe ou automação</h3><p>Já tem um formato de entrega que funciona e quer que as ferramentas sigam os mesmos critérios, inclusive quando alguém troca o modelo.</p><p class="usa">Use a checagem antes de entregar.</p></article>
+  <article class="pub"><img class="quem-img" src="assets/quem-revisa.jpg" alt="Lupa sobre uma lista de conferência com uma linha marcada em vermelho." loading="lazy" width="760" height="507"><h3>Você revisa e aprova as entregas</h3><p>Não escreve nem programa, mas responde pelo que sai. Quer saber quem entregou cada coisa, com que regra, e se alguém pulou a conferência.</p><p class="usa">Use a auditoria.</p></article></div>
 </div></section>
 <section id="passos"><div class="wrap">
   <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="Documento, dois terminais, celular, lista de conferência e aviso de entrega." loading="lazy" width="1400" height="788"></figure>

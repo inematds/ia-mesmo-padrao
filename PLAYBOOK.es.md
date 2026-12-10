@@ -1,4 +1,4 @@
-# IA con un Mismo Estándar — Claude, Codex y bot juntos
+# La IA con un solo estándar — Claude, Codex y bot juntos
 
 [Português](README.md) · [English](README.en.md) · Español
 
