@@ -60,7 +60,7 @@ cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 ```
 
-Verifica que aparezcan `Ran 15 tests` y `OK`. La prueba usa una respuesta de referencia, así que funciona con las CLI cerradas.
+Verifica que aparezcan `Ran 22 tests` y `OK`. La prueba usa una respuesta de referencia, así que funciona con las CLI cerradas.
 
 ## 2. Escribe la regla en una página
 

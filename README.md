@@ -95,4 +95,4 @@ python3 kit/auditar.py . --bot <prompt-do-seu-bot>
 
 ## Evidência
 
-Os 15 testes cobrem a regra compartilhada nas três entradas, formato, dados alterados, entrada inválida, variação de redação, bloqueio da saída reprovada, a trava de push (barra, passa, liberação registrada e hook local preservado), o gancho igual para os formatos do Claude e do Codex e a conferência de drift (tudo no lugar e peça faltando). O guia é a trilha de aprendizado, o playbook ensina a adaptação e o repositório contém o kit funcional.
+Os 22 testes cobrem a regra compartilhada nas três entradas, formato, dados alterados, entrada inválida, variação de redação, bloqueio da saída reprovada, a trava de push (barra, passa, liberação registrada e hook local preservado), o gancho igual para os formatos do Claude e do Codex e a conferência de drift (tudo no lugar e peça faltando), o registro de quem enviou com a versão da regra, a conferência no servidor e a auditoria (projeto em ordem, furo da trava, regra velha e conferência reprovada). O guia é a trilha de aprendizado, o playbook ensina a adaptação e o repositório contém o kit funcional.

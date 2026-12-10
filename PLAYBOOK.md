@@ -56,7 +56,7 @@ cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 ```
 
-Confira `Ran 15 tests` e `OK`. O teste usa uma resposta de referência, por isso funciona com as CLIs desligadas.
+Confira `Ran 22 tests` e `OK`. O teste usa uma resposta de referência, por isso funciona com as CLIs desligadas.
 
 ## 2. Escreva a regra em uma página
 

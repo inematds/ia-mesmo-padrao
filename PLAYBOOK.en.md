@@ -60,7 +60,7 @@ cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 ```
 
-Look for `Ran 15 tests` and `OK`. The test uses a reference response, so it works even when the CLIs are closed.
+Look for `Ran 22 tests` and `OK`. The test uses a reference response, so it works even when the CLIs are closed.
 
 ## 2. Write the rule on one page
 
