@@ -38,6 +38,7 @@ kit/trava/pre-push  Freno en el push: ejecuta el comando de .padrao-confere
 kit/gancho.py       Gancho común de las dos terminales (antes de cada comando)
 kit/travas.json     Lista de bloqueos del gancho
 kit/drift.py        Verifica que las tres entradas usen las mismas piezas
+kit/auditar.py      Auditoría de una vez: drift, verificación, log del freno, regla vieja y esquivas
 .padrao-confere     Comando que ejecuta el freno (una línea)
 modelos/CLAUDE.md   Instrucción inicial de Claude Code
 modelos/AGENTS.md   Instrucción inicial de Codex
@@ -159,6 +160,8 @@ python3 kit/drift.py . --bot modelos/bot-prompt.md
 ```
 
 La verificación comprueba que `CLAUDE.md` y `AGENTS.md` hagan referencia a la regla y al formato de respuesta, que ambas terminales tengan el gancho, que el freno esté activo y que el prompt del bot haga referencia a las mismas reglas. Cada pieza que requiera un ajuste aparece en una línea `[falta]`.
+
+Para la auditoría completa (drift, verificación, quién envió, regla vieja y esquivas del freno), ejecuta `python3 kit/auditar.py . --bot modelos/bot-prompt.md`. La tabla de lectura está en la sección "Cómo auditar" del README.
 
 ## Programación y monitoreo
 

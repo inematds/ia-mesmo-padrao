@@ -34,6 +34,7 @@ kit/trava/pre-push  Trava no push: roda o comando de .padrao-confere
 kit/gancho.py       Gancho comum dos dois terminais (antes de cada comando)
 kit/travas.json     Lista de travas do gancho
 kit/drift.py        Confere se as três entradas usam as mesmas peças
+kit/auditar.py      Auditoria de uma vez: drift, conferência, log da trava, regra velha e furos
 .padrao-confere     Comando que a trava roda (uma linha)
 modelos/CLAUDE.md   Instrução inicial do Claude Code
 modelos/AGENTS.md   Instrução inicial do Codex
@@ -155,6 +156,8 @@ python3 kit/drift.py . --bot modelos/bot-prompt.md
 ```
 
 A conferência olha se `CLAUDE.md` e `AGENTS.md` apontam a regra e o retorno, se os dois terminais têm o gancho, se a trava está ligada e se o prompt do bot aponta as mesmas regras. Cada peça fora do lugar aparece em uma linha `[falta]`.
+
+Para a auditoria completa (drift, conferência, quem enviou, regra velha e furos da trava), rode `python3 kit/auditar.py . --bot modelos/bot-prompt.md`. A tabela de leitura está na seção "Como auditar" do README.
 
 ## Agendamento e monitoramento
 

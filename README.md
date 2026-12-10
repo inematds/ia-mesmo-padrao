@@ -73,6 +73,25 @@ O modo de bot usa a mesma execução chamada por um recebimento local. Para cone
 7. ⚙️ A conferência de drift diz se alguma peça ficou para trás. O kit traz um prompt de bot de exemplo: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. A última linha deve ser "Terminei"; cada `[falta]` diz qual peça corrigir.
 8. 🧠 Você lê o impacto e confere se ele é fiel ao pedido. A checagem local valida a estrutura, o serviço, a janela e o canal de acompanhamento. A fidelidade do resumo ainda merece revisão humana.
 9. ⚙️ Ao alterar o padrão, rode `python3 -m unittest discover -s tests -v` e repita o mesmo caso nas três entradas. Os avisos de estado seguem [a regra compartilhada](kit/AVISOS.md).
+10. ⚙️ Para auditar, rode `python3 kit/auditar.py . --bot modelos/bot-prompt.md` (veja "Como auditar" abaixo). Agende o comando para acompanhar sempre.
+
+## Como auditar
+
+Um comando responde as cinco perguntas de auditoria e dá um relatório só:
+
+```bash
+python3 kit/auditar.py . --bot <prompt-do-seu-bot>
+```
+
+| Pergunta | O que o relatório olha | Sinal de problema |
+|---|---|---|
+| Alguma peça ficou para trás? | A conferência de drift: regra, gancho e trava em cada entrada | `[falta] peça fora do lugar` |
+| A conferência passa agora? | Roda o comando de `.padrao-confere` | `[falta] conferência reprova agora` |
+| Quem enviou o quê? | O log da trava, `.git/padrao-trava.log`, contado por agente e resultado | Agente que nunca aparece: ele não passa pela trava |
+| Alguém entregou com a regra velha? | O `padrao=` de cada envio aceito contra o hash atual do `kit/PADRAO.md` | `[aviso] … versão antiga da regra`: reabra a sessão daquele agente |
+| Alguém furou a trava? | `LIBERADO` e `tempo-esgotado` no log, e se existe a conferência no servidor | `[aviso] trava furada` com o motivo; `[aviso] sem conferência no servidor` |
+
+`[falta]` reprova (o comando sai 1); `[aviso]` pede atenção, mas não reprova. Um push que não aparece no log foi feito com a trava desligada: a conferência no servidor (GitHub Actions) mostra se aquele envio passou. A fidelidade do conteúdo ao pedido não é medida pelo programa: revise uma amostra das entregas. Para auditar sempre, agende o comando (cron, systemd ou o agendador do seu bot) e mande o relatório para onde você lê.
 
 ## Evidência
 

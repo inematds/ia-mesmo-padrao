@@ -38,6 +38,7 @@ kit/trava/pre-push  Push lock: runs the command in .padrao-confere
 kit/gancho.py       Hook shared by both terminals (before each command)
 kit/travas.json     List of hook blocks
 kit/drift.py        Checks that the three entries use the same pieces
+kit/auditar.py      One-shot audit: drift, check, lock log, old rule and bypasses
 .padrao-confere     Command the lock runs (one line)
 modelos/CLAUDE.md   Starting instructions for Claude Code
 modelos/AGENTS.md   Starting instructions for Codex
@@ -159,6 +160,8 @@ python3 kit/drift.py . --bot modelos/bot-prompt.md
 ```
 
 The check verifies that `CLAUDE.md` and `AGENTS.md` reference the rule and the status instructions, that both terminals have the hook, that the lock is enabled, and that the bot prompt references the same rules. Each out-of-sync item appears on its own `[falta]` line.
+
+For the full audit (drift, check, who pushed, old rule and lock bypasses), run `python3 kit/auditar.py . --bot modelos/bot-prompt.md`. The reading table is in the "How to audit" section of the README.
 
 ## Scheduling and monitoring
 

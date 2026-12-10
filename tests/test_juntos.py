@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kit import drift, gancho
+from kit import auditar, drift, gancho
 
 RAIZ = Path(__file__).resolve().parents[1]
 TRAVA = RAIZ / "kit/trava"
@@ -117,6 +117,36 @@ class DriftTest(unittest.TestCase):
         falta = drift.conferir(self.tmp)
         self.assertIn("Codex sem o gancho comum (.codex/hooks.json → kit/gancho.py)", falta)
         self.assertIn("AGENTS.md não aponta a regra de retorno kit/AVISOS.md", falta)
+
+
+class AuditarTest(DriftTest):
+    def log(self, *linhas):
+        (self.tmp / ".git/padrao-trava.log").write_text("".join(l + "\n" for l in linhas))
+
+    def test_projeto_em_ordem_passa(self):
+        self.monta()
+        self.log("2026-12-10 10:00:00 ok agente=codex padrao=x commit=a")
+        falta, aviso, info = auditar.auditar(self.tmp, conferir=False)
+        self.assertEqual(falta, [])
+        self.assertIn("quem enviou: codex 1", info)
+
+    def test_acusa_furo_regra_velha_e_servidor_ausente(self):
+        self.monta()
+        (self.tmp / "kit").mkdir()
+        (self.tmp / "kit/PADRAO.md").write_text("regra nova")
+        self.log("2026-12-10 10:00:00 ok agente=claude padrao=velha123456 commit=a",
+                 '2026-12-10 11:00:00 LIBERADO agente=humano padrao=velha123456 commit=b motivo="pressa"')
+        falta, aviso, _ = auditar.auditar(self.tmp, conferir=False)
+        texto = "\n".join(aviso)
+        self.assertIn("versão antiga da regra", texto)
+        self.assertIn('motivo="pressa"', texto)
+        self.assertIn("sem conferência no servidor", texto)
+
+    def test_conferencia_reprovada_e_falta(self):
+        self.monta()
+        (self.tmp / ".padrao-confere").write_text("echo 'janela errada'; exit 1\n")
+        falta, _, _ = auditar.auditar(self.tmp)
+        self.assertIn("conferência reprova agora: janela errada", falta)
 
 
 if __name__ == "__main__":

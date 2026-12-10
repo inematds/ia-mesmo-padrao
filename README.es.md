@@ -73,6 +73,25 @@ El modo de bot usa la misma ejecución al recibir una solicitud local. Para cone
 7. ⚙️ La verificación de drift dice si alguna pieza quedó atrás. El kit trae un prompt de bot de ejemplo: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. La última línea debe ser "Terminei"; cada `[falta]` indica la pieza a corregir.
 8. 🧠 Lee el impacto y verifica que sea fiel a lo solicitado. La verificación local valida la estructura, el servicio, la ventana de tiempo y el canal de seguimiento. La fidelidad del resumen aún merece una revisión humana.
 9. ⚙️ Al cambiar el estándar, ejecuta `python3 -m unittest discover -s tests -v` y repite el mismo caso en los tres puntos de entrada. Los avisos de estado siguen [la regla compartida](kit/AVISOS.md).
+10. ⚙️ Para auditar, ejecuta `python3 kit/auditar.py . --bot modelos/bot-prompt.md` (ver "Cómo auditar" abajo). Programa el comando para seguir siempre.
+
+## Cómo auditar
+
+Un comando responde las cinco preguntas de auditoría en un solo informe:
+
+```bash
+python3 kit/auditar.py . --bot <prompt-de-tu-bot>
+```
+
+| Pregunta | Qué mira el informe | Señal de problema |
+|---|---|---|
+| ¿Alguna pieza quedó atrás? | La verificación de drift: regla, gancho y freno en cada entrada | `[falta] peça fora do lugar` |
+| ¿La verificación pasa ahora? | Ejecuta el comando de `.padrao-confere` | `[falta] conferência reprova agora` |
+| ¿Quién envió qué? | El log del freno, `.git/padrao-trava.log`, contado por agente y resultado | Un agente que nunca aparece no pasa por el freno |
+| ¿Alguien entregó con la regla vieja? | El `padrao=` de cada envío aceptado frente al hash actual de `kit/PADRAO.md` | `[aviso] … versão antiga da regra`: reabre la sesión de ese agente |
+| ¿Alguien esquivó el freno? | `LIBERADO` y `tempo-esgotado` en el log, y si existe la verificación en el servidor | `[aviso] trava furada` con el motivo; `[aviso] sem conferência no servidor` |
+
+`[falta]` reprueba (el comando sale con 1); `[aviso]` pide atención, pero no reprueba. Las etiquetas del informe están en portugués. Un push que no aparece en el log se hizo con el freno apagado: la verificación en el servidor (GitHub Actions) muestra si ese envío pasó. El programa no mide si el contenido es fiel al pedido: revisa una muestra de las entregas. Para auditar siempre, programa el comando (cron, systemd o el programador de tu bot) y envía el informe a donde lo lees.
 
 ## Evidencia
 

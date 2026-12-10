@@ -73,6 +73,25 @@ Bot mode uses the same execution path when it receives input locally. To connect
 7. ⚙️ The drift check tells you if any piece fell behind. The kit includes a sample bot prompt: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. The last line should be "Terminei"; each `[falta]` names the piece to fix.
 8. 🧠 Read the impact statement and check that it reflects the request accurately. The local check validates the structure, the service, the maintenance window and the channel for updates. A person still needs to check that the summary accurately reflects the request.
 9. ⚙️ When you change the standard, run `python3 -m unittest discover -s tests -v` and repeat the same case through all three entry points. Status notices follow [the shared rule](kit/AVISOS.md).
+10. ⚙️ To audit, run `python3 kit/auditar.py . --bot modelos/bot-prompt.md` (see "How to audit" below). Schedule the command to keep watching.
+
+## How to audit
+
+One command answers the five audit questions in a single report:
+
+```bash
+python3 kit/auditar.py . --bot <your-bot-prompt>
+```
+
+| Question | What the report checks | Sign of a problem |
+|---|---|---|
+| Did any piece fall behind? | The drift check: rule, hook and lock for each entry point | `[falta] peça fora do lugar` |
+| Does the check pass right now? | Runs the command in `.padrao-confere` | `[falta] conferência reprova agora` |
+| Who pushed what? | The lock log, `.git/padrao-trava.log`, counted by agent and result | An agent that never shows up is not going through the lock |
+| Did anyone deliver with the old rule? | The `padrao=` of each accepted push against the current `kit/PADRAO.md` hash | `[aviso] … versão antiga da regra`: reopen that agent's session |
+| Did anyone get around the lock? | `LIBERADO` and `tempo-esgotado` in the log, and whether the server check exists | `[aviso] trava furada` with the reason; `[aviso] sem conferência no servidor` |
+
+`[falta]` fails the audit (the command exits 1); `[aviso]` needs attention but does not fail it. The report labels are in Portuguese. A push missing from the log was made with the lock off: the server check (GitHub Actions) shows whether that push passed. The program does not measure whether the content is faithful to the request: review a sample of deliveries. To audit continuously, schedule the command (cron, systemd or your bot's scheduler) and send the report wherever you read it.
 
 ## Evidence
 
