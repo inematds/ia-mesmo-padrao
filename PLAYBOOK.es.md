@@ -6,17 +6,17 @@ Vas a usar una regla escrita para generar un aviso en Claude, en Codex y en la e
 
 ```mermaid
 flowchart LR
-  P["Regra e dados do pedido"] --> C["Claude"]
+  P["Regla y datos del pedido"] --> C["Claude"]
   P --> X["Codex"]
-  P --> B["Bot escolhe um dos motores"]
-  C --> V["Mesma conferência"]
+  P --> B["El bot elige uno de los motores"]
+  C --> V["Misma verificación"]
   X --> V
   B --> V
-  V --> R["Aviso revisado ou erro explicado"]
-  R --> T["Trava no push (git)"]
-  G["Mesmo gancho nos comandos"] -.-> C
+  V --> R["Aviso revisado o error explicado"]
+  R --> T["Freno en el push (git)"]
+  G["Mismo gancho en los comandos"] -.-> C
   G -.-> X
-  D["Conferência de drift"] -.-> G
+  D["Verificación de drift"] -.-> G
   D -.-> T
 ```
 
@@ -26,23 +26,26 @@ Instala Python 3.10 o una versión posterior. Para el paso con los motores, usa 
 
 ## Archivos del kit
 
+El contenido de los archivos del kit y sus mensajes ("Terminei", "Falhou", "[falta]") están en portugués; es lo esperado.
+
 ```text
-kit/PADRAO.md       Regra de autoria do aviso
-kit/AVISOS.md       Respostas de andamento no terminal e no bot
-kit/caso.json       Dados fictícios do aviso
-kit/exemplo.txt     Saída de referência
-kit/aviso.py        Entradas, geração e conferência
-kit/trava/pre-push  Trava no push: roda o comando de .padrao-confere
-kit/gancho.py       Gancho comum dos dois terminais (antes de cada comando)
-kit/travas.json     Lista de travas do gancho
-kit/drift.py        Confere se as três entradas usam as mesmas peças
-.padrao-confere     Comando que a trava roda (uma linha)
-modelos/CLAUDE.md   Instrução inicial do Claude Code
-modelos/AGENTS.md   Instrução inicial do Codex
-modelos/claude-settings.json  Liga o gancho no Claude Code
-modelos/codex-hooks.json      Liga o gancho no Codex
-tests/test_aviso.py  Testes do aviso
-tests/test_juntos.py Testes da trava, do gancho e do drift
+kit/PADRAO.md       Regla para redactar el aviso
+kit/AVISOS.md       Respuestas de avance en la terminal y en el bot
+kit/caso.json       Datos ficticios del aviso
+kit/exemplo.txt     Salida de referencia
+kit/aviso.py        Entradas, generación y verificación
+kit/trava/pre-push  Freno en el push: ejecuta el comando de .padrao-confere
+kit/gancho.py       Gancho común de las dos terminales (antes de cada comando)
+kit/travas.json     Lista de bloqueos del gancho
+kit/drift.py        Verifica que las tres entradas usen las mismas piezas
+.padrao-confere     Comando que ejecuta el freno (una línea)
+modelos/CLAUDE.md   Instrucción inicial de Claude Code
+modelos/AGENTS.md   Instrucción inicial de Codex
+modelos/claude-settings.json  Activa el gancho en Claude Code
+modelos/codex-hooks.json      Activa el gancho en Codex
+modelos/bot-prompt.md        Prompt de bot de ejemplo (lo usa la verificación de drift)
+tests/test_aviso.py  Pruebas del aviso
+tests/test_juntos.py Pruebas del freno, del gancho y del drift
 ```
 
 ## 1. Abre una carpeta para la prueba
@@ -144,7 +147,7 @@ Claude y Codex llaman a `kit/gancho.py` antes de cada comando. Los frenos están
 ⚙️ Ejecuta la verificación después de cada cambio y, si quieres, prográmala para que se ejecute a diario.
 
 ```bash
-python3 kit/drift.py . --bot caminho/do/prompt-do-bot.txt
+python3 kit/drift.py . --bot modelos/bot-prompt.md
 ```
 
 La verificación comprueba que `CLAUDE.md` y `AGENTS.md` hagan referencia a la regla y al formato de respuesta, que ambas terminales tengan el gancho, que el freno esté activo y que el prompt del bot haga referencia a las mismas reglas. Cada pieza que requiera un ajuste aparece en una línea `[falta]`.

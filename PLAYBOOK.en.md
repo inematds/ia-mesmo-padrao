@@ -6,17 +6,17 @@ You'll use a written rule to generate a notice in Claude, Codex, and through a b
 
 ```mermaid
 flowchart LR
-  P["Regra e dados do pedido"] --> C["Claude"]
+  P["Rule and request data"] --> C["Claude"]
   P --> X["Codex"]
-  P --> B["Bot escolhe um dos motores"]
-  C --> V["Mesma conferência"]
+  P --> B["Bot picks one of the engines"]
+  C --> V["Same check"]
   X --> V
   B --> V
-  V --> R["Aviso revisado ou erro explicado"]
-  R --> T["Trava no push (git)"]
-  G["Mesmo gancho nos comandos"] -.-> C
+  V --> R["Reviewed notice or explained error"]
+  R --> T["Push lock (git)"]
+  G["Same command hook"] -.-> C
   G -.-> X
-  D["Conferência de drift"] -.-> G
+  D["Drift check"] -.-> G
   D -.-> T
 ```
 
@@ -26,23 +26,26 @@ Install Python 3.10 or later. For the step that runs the engines, use the Claude
 
 ## Kit files
 
+The kit's file contents and messages ("Terminei", "Falhou", "[falta]") are in Portuguese; that is expected.
+
 ```text
-kit/PADRAO.md       Regra de autoria do aviso
-kit/AVISOS.md       Respostas de andamento no terminal e no bot
-kit/caso.json       Dados fictícios do aviso
-kit/exemplo.txt     Saída de referência
-kit/aviso.py        Entradas, geração e conferência
-kit/trava/pre-push  Trava no push: roda o comando de .padrao-confere
-kit/gancho.py       Gancho comum dos dois terminais (antes de cada comando)
-kit/travas.json     Lista de travas do gancho
-kit/drift.py        Confere se as três entradas usam as mesmas peças
-.padrao-confere     Comando que a trava roda (uma linha)
-modelos/CLAUDE.md   Instrução inicial do Claude Code
-modelos/AGENTS.md   Instrução inicial do Codex
-modelos/claude-settings.json  Liga o gancho no Claude Code
-modelos/codex-hooks.json      Liga o gancho no Codex
-tests/test_aviso.py  Testes do aviso
-tests/test_juntos.py Testes da trava, do gancho e do drift
+kit/PADRAO.md       Rule for writing the notice
+kit/AVISOS.md       Progress replies in the terminal and the bot
+kit/caso.json       Fictional notice data
+kit/exemplo.txt     Reference output
+kit/aviso.py        Entries, generation and check
+kit/trava/pre-push  Push lock: runs the command in .padrao-confere
+kit/gancho.py       Hook shared by both terminals (before each command)
+kit/travas.json     List of hook blocks
+kit/drift.py        Checks that the three entries use the same pieces
+.padrao-confere     Command the lock runs (one line)
+modelos/CLAUDE.md   Starting instructions for Claude Code
+modelos/AGENTS.md   Starting instructions for Codex
+modelos/claude-settings.json  Turns on the hook in Claude Code
+modelos/codex-hooks.json      Turns on the hook in Codex
+modelos/bot-prompt.md        Sample bot prompt (used by the drift check)
+tests/test_aviso.py  Notice tests
+tests/test_juntos.py Tests for the lock, the hook and drift
 ```
 
 ## 1. Open a folder for the trial
@@ -144,7 +147,7 @@ Claude and Codex call `kit/gancho.py` before each command. The locks are listed 
 ⚙️ Run this after every change and optionally on a daily schedule.
 
 ```bash
-python3 kit/drift.py . --bot caminho/do/prompt-do-bot.txt
+python3 kit/drift.py . --bot modelos/bot-prompt.md
 ```
 
 The check verifies that `CLAUDE.md` and `AGENTS.md` reference the rule and the status instructions, that both terminals have the hook, that the lock is enabled, and that the bot prompt references the same rules. Each out-of-sync item appears on its own `[falta]` line.

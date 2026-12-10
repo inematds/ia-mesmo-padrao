@@ -14,7 +14,7 @@ You use Claude, Codex and a bot for the same work, and you want all three to del
 
 On December 9, 2026, INEMA put the shared rule in Claude’s global file. Codex received a copy derived from that file, with a routine that alerts you when the source changes. The v3 bot began telling Claude and Codex to read the same rule and use the same skill for each task.
 
-An audit that same day found that Codex had published seven guides that fell outside the standard even though it had the right rule. The template referenced by the skill was outdated, sessions that had been open for hours hadn’t reread the rule, and the guides went unchecked before the push. INEMA added four components to the method.
+An audit that same day found that Codex had published seven guides that fell outside the standard even though it had the right rule. The AI model specified by the skill was outdated, sessions that had been open for hours hadn’t reread the rule, and the guides went unchecked before the push. INEMA added four components to the method.
 
 1. **A push lock.** Git runs the check before each push and blocks anything that falls outside the standard. Because the lock runs in Git, it applies to Claude, Codex, the bot and any scheduler.
 2. **The same hook in both terminals.** Before running a command, Claude and Codex check the same list of locks, including one that blocks the use of a local model without approval. Codex requires one-time approval for the new hook.

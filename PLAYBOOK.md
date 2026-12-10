@@ -39,6 +39,7 @@ modelos/CLAUDE.md   Instrução inicial do Claude Code
 modelos/AGENTS.md   Instrução inicial do Codex
 modelos/claude-settings.json  Liga o gancho no Claude Code
 modelos/codex-hooks.json      Liga o gancho no Codex
+modelos/bot-prompt.md        Prompt de bot de exemplo (usado pela conferência de drift)
 tests/test_aviso.py  Testes do aviso
 tests/test_juntos.py Testes da trava, do gancho e do drift
 ```
@@ -142,7 +143,7 @@ O Claude e o Codex chamam `kit/gancho.py` antes de cada comando. As travas ficam
 ⚙️ Rode depois de cada mudança e, se quiser, num agendador diário.
 
 ```bash
-python3 kit/drift.py . --bot caminho/do/prompt-do-bot.txt
+python3 kit/drift.py . --bot modelos/bot-prompt.md
 ```
 
 A conferência olha se `CLAUDE.md` e `AGENTS.md` apontam a regra e o retorno, se os dois terminais têm o gancho, se a trava está ligada e se o prompt do bot aponta as mesmas regras. Cada peça fora do lugar aparece em uma linha `[falta]`.
