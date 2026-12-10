@@ -1,28 +1,35 @@
-# IA con un Mismo Estándar
+# IA con un Mismo Estándar — Claude, Codex y bot juntos
 
 [![IA con un Mismo Estándar](guia/assets/banner-es.jpg)](https://inematds.github.io/ia-mesmo-padrao/guia/es/)
 
-Português · [English](README.en.md) · [Español](README.es.md)
+[Português](README.md) · [English](README.en.md) · Español
 
 ## Qué es
 
-Quieres pedir la misma tarea en Claude, en Codex y en el bot sin tener que explicar tres veces tu forma de trabajar. Este kit muestra cómo guardar un estándar en un solo lugar, usarlo en las tres vías y revisar el resultado con la misma lista de verificación. En el ejercicio se crea un aviso de mantenimiento. Puedes verificar un ejemplo de forma local o usar las CLI autenticadas para generar tus propios avisos.
+Usas Claude, Codex y un bot en el mismo trabajo y quieres que los tres entreguen resultados de la misma manera. Escribir la regla una sola vez es el primer paso, pero no basta: este kit combina la regla con un freno en el push y un gancho en los comandos, que se aplican a los tres. Una verificación muestra cuándo alguna de las piezas se quedó atrás. El ejercicio crea un aviso de mantenimiento y puedes probar todo de forma local.
 
-[Lee la guía](https://inematds.github.io/ia-mesmo-padrao/guia/es/) · [Construye desde cero](PLAYBOOK.es.md)
+[Lee la guía](https://inematds.github.io/ia-mesmo-padrao/guia/es/) · [Constrúyelo desde cero](PLAYBOOK.es.md)
 
 ### Cómo lo hizo Nei en INEMA
 
-El 9 de diciembre de 2026, INEMA incorporó la regla compartida al archivo global de Claude. Codex recibió una copia derivada, con una rutina que la actualiza cuando cambia el archivo fuente y detecta discrepancias. El bot v3 empezó a indicarles a Claude y a Codex que lean la regla y usen la habilidad indicada para cada tarea. La actualización del bot quedó en la versión 3.51.30, commit `0f75da1`. Ambas terminales también cargan una instrucción sobre los avisos de progreso. En el bot, las etiquetas llegan como texto sin formato.
+El 9 de diciembre de 2026, INEMA puso la regla común en el archivo global de Claude. Codex recibió una copia derivada, con una rutina que avisa cuando cambia la fuente. El bot v3 empezó a indicarles a Claude y Codex que leyeran la misma regla y usaran la misma habilidad en cada tarea.
 
-El kit reproduce el método a pequeña escala. Cada punto de entrada usa el texto de `kit/PADRAO.md` y ejecuta la misma verificación. Seguir un mismo estándar significa preservar los hechos y la estructura acordada. La redacción sigue a cargo de cada modelo.
+Ese mismo día, una auditoría mostró que eso no bastaba. Codex tenía la regla correcta y aun así publicó 7 guías fuera del estándar. El modelo que indicaba la habilidad estaba desactualizado, las sesiones que llevaban horas abiertas no volvieron a leer la regla y nada verificaba la guía antes del push. Por eso el método incorporó cuatro piezas más:
+
+1. **Un freno en el push.** Git ejecuta la verificación antes de cada envío y bloquea lo que se salga del estándar. Se aplica a Claude, Codex, el bot y cualquier programador de tareas, porque está en Git y no en una de las IA.
+2. **El mismo gancho en ambas terminales.** Antes de ejecutar un comando, Claude y Codex pasan por la misma lista de frenos, como el que bloquea el uso de un modelo local sin aprobación. En Codex, el gancho nuevo debe aprobarse una vez.
+3. **La misma regla de respuesta.** Al terminar, la respuesta enumera todo lo que falta del pedido e indica dónde queda cada elemento: ejecutándose por su cuenta, en espera en el bot, en la terminal o a tu cargo. «Puedes cerrar la terminal» solo se aplica cuando nada depende de la sesión.
+4. **Una verificación de divergencias entre las piezas.** Además del texto de las reglas, verifica las habilidades, los ganchos, el freno y lo que lee el bot, e indica qué pieza se quedó atrás. Una auditoría diaria muestra qué repositorios se salieron del estándar ese día.
+
+El kit reproduce el método a pequeña escala. Cada punto de entrada usa el texto de `kit/PADRAO.md` y ejecuta la misma verificación. Un mismo estándar significa preservar los hechos y la estructura acordada. Cada modelo conserva su forma de redactar.
 
 ### Solicitud para copiar
 
-> Lee este README y el PLAYBOOK.md. Explica cómo llega el mismo estándar a Claude, a Codex y al bot. Muestra el aviso de ejemplo y qué puede medir la verificación. Espera mi confirmación antes de instalar o editar algo. Cuando te confirme, ejecuta las pruebas y muéstrame dónde podría aplicar el método en una tarea recurrente mía.
+> Lee este README y el PLAYBOOK.es.md. Explica cómo llegan la misma regla, el mismo freno y el mismo gancho a Claude, Codex y el bot. Muestra el aviso de ejemplo y lo que puede medir la verificación. Espera mi confirmación antes de instalar o editar algo. Cuando te confirme, ejecuta las pruebas y muéstrame dónde podría aplicar el método en una de mis tareas recurrentes.
 
 ## Instalación técnica
 
-Requiere Python 3.10 o posterior. La verificación local usa la biblioteca estándar, sin dependencias externas. Para generar avisos con IA, instala las CLI `claude` y `codex` y autentícate en sus respectivas cuentas. El kit es gratuito. El uso de las CLI depende de tu cuenta. El ejercicio no requiere ningún servicio de mensajería.
+Requiere Python 3.10 o posterior y git. La verificación local usa la biblioteca estándar, sin dependencias externas. Para generar contenido con IA, instala las CLI `claude` y `codex` e inicia sesión con tus cuentas. El kit es gratuito y el uso de las CLI depende de tu cuenta. El ejercicio se puede hacer sin un servicio de mensajería.
 
 ```bash
 git clone https://github.com/inematds/ia-mesmo-padrao.git
@@ -31,17 +38,30 @@ python3 -m unittest discover -s tests -v
 python3 kit/aviso.py conferir kit/caso.json kit/exemplo.txt
 ```
 
-En el modo bot, la recepción local de un mensaje activa la misma ejecución. Para conectar un bot que ya tienes, consulta el [paso 4 del manual de implementación](PLAYBOOK.es.md#4-conecta-el-bot-que-ya-tienes).
+Piezas del método:
+
+| Pieza | Archivo | Cómo se conecta |
+|---|---|---|
+| Regla | `kit/PADRAO.md` | `modelos/CLAUDE.md` y `modelos/AGENTS.md` |
+| Regla de respuesta | `kit/AVISOS.md` | las mismas dos plantillas y el prompt del bot |
+| Freno en el push | `kit/trava/pre-push` + `.padrao-confere` | `git config core.hooksPath kit/trava` |
+| Gancho en los comandos | `kit/gancho.py` + `kit/travas.json` | `modelos/claude-settings.json` y `modelos/codex-hooks.json` |
+| Verificación de divergencias | `kit/drift.py` | `python3 kit/drift.py . --bot <prompt-do-bot>` |
+
+El modo de bot usa la misma ejecución al recibir una solicitud local. Para conectar tu bot, consulta el [paso 4 del playbook](PLAYBOOK.es.md#4-ligue-o-bot-existente).
 
 ## El proceso, de principio a fin
 
 1. 🧠 Elige una tarea recurrente y registra las reglas en `kit/PADRAO.md`. Si tienes dudas sobre la tarea del ejercicio, abre `kit/caso.json`.
-2. 🤖 Claude genera el aviso y el programa lo verifica. Ejecuta `python3 kit/aviso.py claude kit/caso.json`.
-3. 🤖 Codex genera el aviso y el programa lo verifica. Ejecuta `python3 kit/aviso.py codex kit/caso.json`.
-4. ⚙️ El punto de entrada del bot usa la misma regla con el motor indicado. Ejecuta `python3 kit/aviso.py bot kit/caso.json --motor claude`. Cámbialo por `--motor codex` para probar la otra vía.
-5. 🧠 Lee el impacto y comprueba si refleja lo que pediste. La verificación local valida la estructura, el servicio, el intervalo de mantenimiento y el canal de seguimiento. La fidelidad del resumen requiere revisión humana.
-6. ⚙️ Cuando cambies el estándar, ejecuta `python3 -m unittest discover -s tests -v` y repite el mismo caso en los tres puntos de entrada. Los avisos de estado siguen [la regla compartida](kit/AVISOS.md).
+2. 🤖 Claude genera el resultado y el programa lo verifica. Ejecuta `python3 kit/aviso.py claude kit/caso.json`.
+3. 🤖 Codex genera el resultado y el programa lo verifica. Ejecuta `python3 kit/aviso.py codex kit/caso.json`.
+4. ⚙️ El punto de entrada del bot usa la misma regla con el motor indicado. Ejecuta `python3 kit/aviso.py bot kit/caso.json --motor claude`. Cambia a `--motor codex` para probar la otra ruta.
+5. 🧠 Activa el freno en el push con `git config core.hooksPath kit/trava` y configura el comando de verificación en `.padrao-confere`.
+6. 🧠 Activa el mismo gancho en ambas terminales: `mkdir -p .claude .codex && cp modelos/claude-settings.json .claude/settings.json && cp modelos/codex-hooks.json .codex/hooks.json`. En Codex, apruébalo una vez con `/hooks`.
+7. ⚙️ La verificación de divergencias indica si alguna pieza se quedó atrás mediante `python3 kit/drift.py . --bot <prompt-do-bot>`.
+8. 🧠 Lee el impacto y verifica que sea fiel a lo solicitado. La verificación local valida la estructura, el servicio, la ventana de tiempo y el canal de seguimiento. La fidelidad del resumen aún merece una revisión humana.
+9. ⚙️ Al cambiar el estándar, ejecuta `python3 -m unittest discover -s tests -v` y repite el mismo caso en los tres puntos de entrada. Los avisos de estado siguen [la regla compartida](kit/AVISOS.md).
 
 ## Evidencia
 
-Las seis pruebas cubren la regla compartida en los tres puntos de entrada, el formato, los datos modificados, la entrada no válida, las variaciones de redacción y el bloqueo de resultados que no pasan la verificación. La guía ofrece la ruta de aprendizaje, el manual de implementación enseña a adaptar el método y el repositorio contiene el kit funcional.
+Las 15 pruebas cubren la regla compartida en los tres puntos de entrada, el formato, los datos modificados, las entradas no válidas, las variantes de redacción, el bloqueo de resultados rechazados, el freno en el push (bloqueo, paso permitido, autorización registrada y preservación del gancho local), el mismo gancho para los formatos de Claude y Codex, y la verificación de divergencias (todas las piezas en su lugar y una pieza faltante). La guía es la ruta de aprendizaje, el playbook enseña cómo adaptar el método y el repositorio contiene el kit funcional.

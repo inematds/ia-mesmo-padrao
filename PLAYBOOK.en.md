@@ -1,38 +1,53 @@
-# Set Up One Standard for AI
+# One Standard for AI — Claude, Codex and a bot together
 
-You’ll use one written rule to generate a notice in Claude, Codex, and through a bot, with the same check before delivery.
+[Português](README.md) · English · [Español](README.es.md)
+
+You'll use a written rule to generate a notice in Claude, Codex, and through a bot, with one shared check before delivery. Then you'll pair the rule with the tools that enforce it across all three: a push lock, the same command hook, and a drift check.
 
 ```mermaid
 flowchart LR
-  P["Rule and request data"] --> C["Claude"]
+  P["Regra e dados do pedido"] --> C["Claude"]
   P --> X["Codex"]
-  P --> B["Bot selects an engine"]
-  C --> V["Same check"]
+  P --> B["Bot escolhe um dos motores"]
+  C --> V["Mesma conferência"]
   X --> V
   B --> V
-  V --> R["Reviewed notice or explanation of the error"]
+  V --> R["Aviso revisado ou erro explicado"]
+  R --> T["Trava no push (git)"]
+  G["Mesmo gancho nos comandos"] -.-> C
+  G -.-> X
+  D["Conferência de drift"] -.-> G
+  D -.-> T
 ```
 
 ## Before you start
 
-Install Python 3.10 or later. For the steps that use the engines, make sure you’re signed in to the Claude Code and Codex CLIs. This kit is free, and the local check runs offline. CLI usage counts toward your account’s usage. The local procedure was verified on Linux on December 9, 2026.
+Install Python 3.10 or later. For the step that runs the engines, use the Claude Code and Codex CLIs with your accounts already signed in. This kit is free, and the local check runs offline. CLI usage is subject to your account terms. The local procedure was verified on Linux on December 9, 2026.
 
 ## Kit files
 
 ```text
-kit/PADRAO.md       Rule for writing the notice
-kit/AVISOS.md       Progress messages in the terminal and the bot
-kit/caso.json       Sample data for the notice
-kit/exemplo.txt     Reference output
-kit/aviso.py        Inputs, generation, and validation
-modelos/CLAUDE.md   Initial instructions for Claude Code
-modelos/AGENTS.md   Initial instructions for Codex
-tests/test_aviso.py Automated tests
+kit/PADRAO.md       Regra de autoria do aviso
+kit/AVISOS.md       Respostas de andamento no terminal e no bot
+kit/caso.json       Dados fictícios do aviso
+kit/exemplo.txt     Saída de referência
+kit/aviso.py        Entradas, geração e conferência
+kit/trava/pre-push  Trava no push: roda o comando de .padrao-confere
+kit/gancho.py       Gancho comum dos dois terminais (antes de cada comando)
+kit/travas.json     Lista de travas do gancho
+kit/drift.py        Confere se as três entradas usam as mesmas peças
+.padrao-confere     Comando que a trava roda (uma linha)
+modelos/CLAUDE.md   Instrução inicial do Claude Code
+modelos/AGENTS.md   Instrução inicial do Codex
+modelos/claude-settings.json  Liga o gancho no Claude Code
+modelos/codex-hooks.json      Liga o gancho no Codex
+tests/test_aviso.py  Testes do aviso
+tests/test_juntos.py Testes da trava, do gancho e do drift
 ```
 
-## 1. Open a folder for the test
+## 1. Open a folder for the trial
 
-🧠 You.
+🧠 You do this.
 
 ```bash
 git clone https://github.com/inematds/ia-mesmo-padrao.git
@@ -40,29 +55,29 @@ cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 ```
 
-Look for `Ran 6 tests` and `OK`. The test uses a reference response, so it runs without either CLI.
+Look for `Ran 15 tests` and `OK`. The test uses a reference response, so it works even when the CLIs are closed.
 
 ## 2. Write the rule on one page
 
-🧠 You.
+🧠 You do this.
 
-Open [PADRAO.md](kit/PADRAO.md). The notice must include the service, maintenance window, impact, and next step. Copy the maintenance window verbatim so the reader gets the correct schedule. The wording of the impact statement can vary. In Nei’s project, the same principle applies to larger tasks, such as producing a guide or publishing a project.
+Open [PADRAO.md](kit/PADRAO.md). The notice requires four fields: service, maintenance window, impact, and next step. Copy the maintenance window verbatim so the reader gets the correct maintenance time. The wording of the impact statement can vary. In Nei's project, the same principle applies to larger tasks such as producing a guide or publishing a project.
 
 ```bash
 python3 kit/aviso.py conferir kit/caso.json kit/exemplo.txt
 ```
 
-Check all four lines. If the result shows `Falhou`, check the prefixes, service, maintenance window, and follow-up channel.
+Check all four lines. If the output shows `Falhou`, check the prefixes, service, maintenance window, and follow-up channel.
 
 ## 3. Point both terminals to the same rule
 
-🤖 Claude Code or Codex, with your approval.
+🤖 Claude Code or Codex does this with your approval.
 
-> Open kit/PADRAO.md and kit/AVISOS.md. Read modelos/CLAUDE.md and modelos/AGENTS.md. Show me how each tool will find the rule in my project. Preserve my current instructions. Once I approve, add the reference to the shared rule and run the sample case.
+> Open kit/PADRAO.md and kit/AVISOS.md. Read modelos/CLAUDE.md and modelos/AGENTS.md. Show me how each tool will find the rule in my project. Preserve my current instructions. Wait for my approval before adding the reference to the shared rule and running the example case.
 
-For a new project without instruction files, copy both templates. If the project already has instructions, add the reference and validation step to the files it already uses.
+In a new project without instruction files, copy both templates. In a project that already has instructions, add the reference and the check step to the files already in use.
 
-Run the commands below from the root of the clone to try both entry points. In another project, also copy the `kit/` folder into the project root or update both references to your rule. Restart the interactive sessions and ask them to show the four fields before writing a notice.
+Run the commands below from the root of the clone to try both entry points. In another project, also copy the `kit/` directory to the root or update the references in both templates to point to your rule. Restart the interactive sessions and ask each to show the four fields before creating the notice.
 
 ```bash
 cp -n modelos/CLAUDE.md CLAUDE.md
@@ -71,20 +86,20 @@ python3 kit/aviso.py claude kit/caso.json
 python3 kit/aviso.py codex kit/caso.json
 ```
 
-Both commands should return the same service, maintenance window, and follow-up channel. In the demo, the program explicitly passes the rule to both engines. The templates show how to provide the equivalent instruction in interactive sessions.
+Both commands should return the same service, maintenance window, and follow-up channel. In the demo, the program passes the rule explicitly to both engines. The template files show how to give the equivalent instruction in interactive sessions.
 
 ## 4. Connect your existing bot
 
-⚙️ Your bot forwards the request once it has all four pieces of information. Test the bot’s input before connecting the messaging app.
+⚙️ Your bot forwards the request after receiving all four fields. Verify that the entry point works before connecting the messaging app.
 
 ```bash
 python3 kit/aviso.py bot kit/caso.json --motor claude
 python3 kit/aviso.py bot kit/caso.json --motor codex
 ```
 
-Check that both results use the same format. Whenever your bot receives a request of the type you selected, convert the four fields into an object, call `processar` from the `kit.aviso` module, and pass it a function that calls the configured engine. Use the returned text as the reply to the user. If an error occurs, explain that the notice needs review. Your bot still manages the messaging app, its configuration, and who can request tasks.
+Check that both runs use the same format. Whenever your bot receives a request of the chosen type, turn the four fields into an object, call `processar` from the `kit.aviso` module, and pass it a function that calls the configured engine. Use the returned text as the reply to the user. If an error occurs, explain that the notice needs review. Your bot continues to handle the messaging app, its configuration, and who can request tasks.
 
-To import from your bot, add the root of this clone to the service’s `PYTHONPATH`.
+To import the module into your bot, add the root of this clone to the service's `PYTHONPATH`.
 
 ```python
 from kit.aviso import executar, processar
@@ -95,25 +110,58 @@ def gerar_aviso(dados):
 
 Choose the engine in the service configuration. Keep the publishing decision outside the generation function. For tasks that produce files, check those files before allowing the publishing workflow to proceed.
 
-## 5. Standardize status messages and keep them separate from delivery
+## 5. Standardize status messages and keep them separate from the deliverable
 
-🧠 You define when the task is complete. ⚙️ The bot reports the status it observes.
+🧠 You decide when the task is complete. ⚙️ The bot reports the status it observes.
 
-Read [AVISOS.md](kit/AVISOS.md). Reference this rule in the interactive instructions for both terminals and in your bot’s messaging layer. Verify the behavior by submitting one valid case and another with missing fields. The first returns the notice. The second explains the failure. Use “Terminei” only after the result passes validation.
+Read [AVISOS.md](kit/AVISOS.md). It also says to end by listing everything still pending from the full request and where each item will continue: on its own, in the bot, in the terminal, or with you. Say “you can close the terminal” only when everything can continue without the session. Reference this rule in the interactive instructions for both terminals and in your bot's messaging layer. Verify it by submitting one valid case and one with missing fields. The first returns the notice. The second explains why it failed. Say “I'm done” only after the check passes.
 
-The `kit/AVISOS.md` file guides the messaging layer. On success the demo prints only the notice. Run `python3 kit/aviso.py conferir kit/caso-incompleto.json kit/exemplo.txt`. The output should start with `Falhou: o pedido precisa dos quatro campos` and exit with code 1.
+The `kit/AVISOS.md` file guides the messaging layer. On success, the demo returns the notice by itself. Run `python3 kit/aviso.py conferir kit/caso-incompleto.json kit/exemplo.txt`. The output should start with `Falhou: o pedido precisa dos quatro campos`, and the command should exit with code 1.
+
+## 6. Enable the push lock
+
+🧠 You enable it. ⚙️ Git runs the check automatically on every push.
+
+Identical instructions can still produce different results. An AI can read the correct rule and still deliver something that breaks it. The lock runs in Git, so it applies to pushes from Claude, Codex, the bot, and any scheduler.
+
+```bash
+git config core.hooksPath kit/trava
+cat .padrao-confere
+```
+
+The `.padrao-confere` file contains one line with the check command, which runs the test suite in this repository. If the check fails, Git blocks the push and reports why. The lock hands control back to the repository's existing local hooks, such as the git-lfs hook. To make a deliberate exception, use `PADRAO_LIBERA="<motivo>" git push`. The exception is recorded in `.git/padrao-trava.log`.
+
+## 7. Enable the same hook in both terminals
+
+🧠 You enable the hook and approve it once in Codex.
+
+> Open modelos/claude-settings.json and modelos/codex-hooks.json. Show me how to enable the kit/gancho.py hook in Claude Code and Codex while preserving my existing hooks. Wait for my approval before making the change.
+
+Claude and Codex call `kit/gancho.py` before each command. The locks are listed in `kit/travas.json`, one per line, along with the message returned to the AI. In Codex, open an interactive session and approve the new hook in `/hooks`. Codex requires this approval to run the hook. Verify it with a command from the list, such as `git push --no-verify`. Both terminals should block the command with the same message.
+
+## 8. Check whether any part has fallen out of sync
+
+⚙️ Run this after every change and optionally on a daily schedule.
+
+```bash
+python3 kit/drift.py . --bot caminho/do/prompt-do-bot.txt
+```
+
+The check verifies that `CLAUDE.md` and `AGENTS.md` reference the rule and the status instructions, that both terminals have the hook, that the lock is enabled, and that the bot prompt references the same rules. Each out-of-sync item appears on its own `[falta]` line.
 
 ## Scheduling and monitoring
 
-The demo runs on demand and exits after returning the result. If your bot uses a queue, log the request ID, rule version, engine, status, and reason for any failure. When the rule version changes, start new sessions or reload the context, then run the same case through all three entry points. If you need to keep a separate copy, generate it from the source and compare the result before putting the new version into production.
+The demo runs on demand and exits after returning the result. If your bot uses a queue, log the request ID, rule version, engine, status, and reason for any failure. When the rule version changes, start new sessions or reload the context and repeat the same case through all three entry points. A session that has been open for hours will still use the old rule. The push lock catches any violations that slip through. If you need to maintain a separate copy, generate it from the source and compare the result before putting the version into production.
 
 ## Troubleshooting
 
-- The maintenance time changed. Validation rejects the result and explains why. Use the original request to correct the result.
-- The program couldn’t find the CLI or its session. Run the CLI command in your terminal and check which account it will use.
-- The summary misstated the impact. Compare it with the original request. Add checks for the specific facts your case requires.
-- The bot took a different path. Check that it calls the same validation function before sending the reply.
+- The maintenance time changed. The check fails and reports why. Correct the result using the original request.
+- The program couldn't find the CLI or session. Run the CLI command in your terminal and check which account it will use.
+- The impact summary was inaccurate. Compare it with the request. Add specific checks for the facts your case requires.
+- The bot took a different path. Check that it calls the same review function before sending the response.
+- A push went through with changes that broke the standard. Check `git config core.hooksPath` and `.padrao-confere`, then run `python3 kit/drift.py .`.
+- Codex let the command run. Open Codex in the terminal and approve the new hook in `/hooks`.
 
-## What to adapt next
+## Your next adaptation
 
-Choose a report, a customer service reply, or a publication. Define which fields must match, keep a known test input, and have all three tools deliver the result for that task before expanding the workflow.
+Choose a report, a customer support reply, or a post. Define which fields must match, keep a known test input, and have all three tools complete the task before expanding the workflow.

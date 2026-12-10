@@ -1,0 +1,2 @@
+# Comando que a trava de push (kit/trava/pre-push) roda antes de cada push. Uma linha.
+python3 -m unittest discover -s tests -q

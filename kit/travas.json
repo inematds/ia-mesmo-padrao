@@ -1,0 +1,12 @@
+[
+  {
+    "id": "push-sem-conferencia",
+    "padrao": "\\bgit\\b.*\\bpush\\b.*--no-verify",
+    "mensagem": "Push com --no-verify pula a conferência do padrão. Rode a conferência e faça o push normal, ou use PADRAO_LIBERA=\"<motivo>\" git push para registrar a exceção."
+  },
+  {
+    "id": "apagar-tudo",
+    "padrao": "\\brm\\s+-rf\\s+(/|~|\\$HOME)(\\s|$)",
+    "mensagem": "Apagar a pasta inteira do usuário não é permitido pelo padrão. Diga o que precisa remover."
+  }
+]

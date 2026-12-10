@@ -1,6 +1,6 @@
-# Monte sua IA no Mesmo Padrão
+# Monte sua IA no Mesmo Padrão — Claude, Codex e bot juntos
 
-Você vai usar uma regra escrita para gerar um aviso no Claude, no Codex e na entrada de um bot, com uma só conferência antes de entregar.
+Você vai usar uma regra escrita para gerar um aviso no Claude, no Codex e na entrada de um bot, com uma só conferência antes de entregar. Depois vai juntar a regra com as peças que fazem os três obedecerem de verdade: a trava no push, o mesmo gancho nos comandos e a conferência de drift.
 
 ```mermaid
 flowchart LR
@@ -11,6 +11,11 @@ flowchart LR
   X --> V
   B --> V
   V --> R["Aviso revisado ou erro explicado"]
+  R --> T["Trava no push (git)"]
+  G["Mesmo gancho nos comandos"] -.-> C
+  G -.-> X
+  D["Conferência de drift"] -.-> G
+  D -.-> T
 ```
 
 ## Antes de começar
@@ -25,9 +30,17 @@ kit/AVISOS.md       Respostas de andamento no terminal e no bot
 kit/caso.json       Dados fictícios do aviso
 kit/exemplo.txt     Saída de referência
 kit/aviso.py        Entradas, geração e conferência
+kit/trava/pre-push  Trava no push: roda o comando de .padrao-confere
+kit/gancho.py       Gancho comum dos dois terminais (antes de cada comando)
+kit/travas.json     Lista de travas do gancho
+kit/drift.py        Confere se as três entradas usam as mesmas peças
+.padrao-confere     Comando que a trava roda (uma linha)
 modelos/CLAUDE.md   Instrução inicial do Claude Code
 modelos/AGENTS.md   Instrução inicial do Codex
-tests/test_aviso.py Testes automatizados
+modelos/claude-settings.json  Liga o gancho no Claude Code
+modelos/codex-hooks.json      Liga o gancho no Codex
+tests/test_aviso.py  Testes do aviso
+tests/test_juntos.py Testes da trava, do gancho e do drift
 ```
 
 ## 1. Abra uma pasta para a prova
@@ -40,7 +53,7 @@ cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 ```
 
-Confira `Ran 6 tests` e `OK`. O teste usa uma resposta de referência, por isso funciona com as CLIs desligadas.
+Confira `Ran 15 tests` e `OK`. O teste usa uma resposta de referência, por isso funciona com as CLIs desligadas.
 
 ## 2. Escreva a regra em uma página
 
@@ -99,13 +112,44 @@ Escolha o motor na configuração do serviço. Mantenha a decisão de publicar f
 
 🧠 Você define quando a tarefa termina. ⚙️ O bot informa o estado observado.
 
-Leia [AVISOS.md](kit/AVISOS.md). Referencie essa regra na instrução interativa dos dois terminais e na camada de mensagens do seu bot. Comprove pedindo um caso válido e outro com campos faltando. O primeiro entrega o aviso. O segundo dá o motivo da falha. A palavra “Terminei” só vale depois de passar pela conferência.
+Leia [AVISOS.md](kit/AVISOS.md). Ela também manda listar, no fim, tudo o que falta do pedido inteiro e onde cada item fica (sozinho, no bot, no terminal ou com você); "pode fechar o terminal" só vale quando nada depende da sessão. Referencie essa regra na instrução interativa dos dois terminais e na camada de mensagens do seu bot. Comprove pedindo um caso válido e outro com campos faltando. O primeiro entrega o aviso. O segundo dá o motivo da falha. A palavra “Terminei” só vale depois de passar pela conferência.
 
 O arquivo `kit/AVISOS.md` orienta a camada de mensagens. O demonstrador entrega o aviso puro em caso de sucesso. Rode `python3 kit/aviso.py conferir kit/caso-incompleto.json kit/exemplo.txt`. O resultado deve começar com `Falhou: o pedido precisa dos quatro campos` e sair com código 1.
 
+## 6. Trave o push
+
+🧠 Você liga. ⚙️ O git confere sozinho em cada envio.
+
+Texto igual não garante entrega igual: uma IA pode ler a regra certa e mesmo assim entregar fora dela. A trava fica no git, então vale para o Claude, o Codex, o bot e qualquer agendador que der push.
+
+```bash
+git config core.hooksPath kit/trava
+cat .padrao-confere
+```
+
+O arquivo `.padrao-confere` tem uma linha com o comando de conferência (neste repositório, a suíte de testes). Se a conferência reprovar, o push é barrado e o motivo aparece. A trava devolve a vez aos hooks locais que o repositório já tinha (como o do git-lfs). Para uma exceção consciente, use `PADRAO_LIBERA="<motivo>" git push`, que fica registrado em `.git/padrao-trava.log`.
+
+## 7. Ligue o mesmo gancho nos dois terminais
+
+🧠 Você liga e aprova uma vez no Codex.
+
+> Abra modelos/claude-settings.json e modelos/codex-hooks.json. Mostre como ligar o gancho kit/gancho.py no Claude Code e no Codex sem apagar os ganchos que já tenho. Só depois do meu sim, faça a mudança.
+
+O Claude e o Codex chamam `kit/gancho.py` antes de cada comando. As travas ficam em `kit/travas.json`, uma por linha, com a mensagem que volta para a IA. No Codex, abra uma sessão interativa e aprove o gancho novo em `/hooks`; sem essa aprovação ele não roda. Prove com um comando da lista, por exemplo `git push --no-verify`: os dois devem ser barrados com a mesma mensagem.
+
+## 8. Confira se alguma peça ficou para trás
+
+⚙️ Rode depois de cada mudança e, se quiser, num agendador diário.
+
+```bash
+python3 kit/drift.py . --bot caminho/do/prompt-do-bot.txt
+```
+
+A conferência olha se `CLAUDE.md` e `AGENTS.md` apontam a regra e o retorno, se os dois terminais têm o gancho, se a trava está ligada e se o prompt do bot aponta as mesmas regras. Cada peça fora do lugar aparece em uma linha `[falta]`.
+
 ## Agendamento e monitoramento
 
-A demonstração roda sob demanda e encerra após o resultado. Se o seu bot usa uma fila, registre o identificador do pedido, a versão da regra, o motor, o estado e o motivo de eventual falha. Em uma troca de versão da regra, abra sessões novas ou recarregue o contexto e repita o mesmo caso nas três entradas. Se você precisar manter uma cópia separada, gere-a a partir da fonte e compare o resultado antes de colocar a versão em produção.
+A demonstração roda sob demanda e encerra após o resultado. Se o seu bot usa uma fila, registre o identificador do pedido, a versão da regra, o motor, o estado e o motivo de eventual falha. Em uma troca de versão da regra, abra sessões novas ou recarregue o contexto e repita o mesmo caso nas três entradas: sessão aberta há horas continua com a regra antiga. A trava no push pega o que escapar. Se você precisar manter uma cópia separada, gere-a a partir da fonte e compare o resultado antes de colocar a versão em produção.
 
 ## Quando der errado
 
@@ -113,6 +157,8 @@ A demonstração roda sob demanda e encerra após o resultado. Se o seu bot usa 
 - O programa não achou a CLI ou a sessão. Rode o comando da CLI no seu terminal e confira a conta que será usada.
 - O impacto foi mal resumido. Compare com o texto do pedido. Inclua checagens específicas para fatos que o seu caso exige.
 - O bot tomou outro caminho. Confira se ele chama a mesma função de revisão antes de mandar a resposta.
+- O push passou com algo fora do padrão. Confira `git config core.hooksPath` e o `.padrao-confere`; rode `python3 kit/drift.py .`.
+- O Codex não barrou o comando. O gancho novo ainda não foi aprovado: abra o Codex no terminal e aprove em `/hooks`.
 
 ## Próxima adaptação
 

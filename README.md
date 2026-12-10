@@ -1,4 +1,4 @@
-# IA no Mesmo Padrão
+# IA no Mesmo Padrão — Claude, Codex e bot juntos
 
 [![IA no Mesmo Padrão](guia/assets/banner.jpg)](https://inematds.github.io/ia-mesmo-padrao/guia/)
 
@@ -6,23 +6,30 @@ Português · [English](README.en.md) · [Español](README.es.md)
 
 ## O que é
 
-Você quer pedir a mesma tarefa no Claude, no Codex e no bot sem ensinar seu jeito de trabalhar três vezes. Este kit mostra como guardar um padrão em um lugar, usá-lo nos três caminhos e revisar a entrega pela mesma lista. O exercício cria um aviso de manutenção. Você pode conferir um exemplo localmente ou usar as CLIs autenticadas para gerar seus próprios avisos.
+Você usa Claude, Codex e um bot no mesmo trabalho e quer que os três entreguem igual. Escrever a regra uma vez é o começo, mas não basta: este kit junta a regra com uma trava no push e um gancho nos comandos, que valem para os três. Uma conferência mostra quando uma das peças ficou para trás. O exercício cria um aviso de manutenção, e você pode testar tudo localmente.
 
 [Leia o guia](https://inematds.github.io/ia-mesmo-padrao/guia/) · [Construa do zero](PLAYBOOK.md)
 
 ### Como o Nei fez no INEMA
 
-Em 9 de dezembro de 2026, o INEMA colocou a regra comum no arquivo global do Claude. O Codex recebeu uma cópia derivada, com uma rotina que a atualiza ao mudar a fonte e verifica divergências. O bot v3 passou a orientar tanto Claude quanto Codex a ler a regra e usar a habilidade indicada para cada tarefa. A atualização do bot ficou na versão 3.51.30, commit `0f75da1`. Os dois terminais carregam também uma instrução de avisos de andamento. No bot, os rótulos chegam em texto simples.
+Em 9 de dezembro de 2026, o INEMA colocou a regra comum no arquivo global do Claude. O Codex recebeu uma cópia derivada, com uma rotina que avisa quando a fonte muda. O bot v3 passou a mandar Claude e Codex lerem a mesma regra e usarem a mesma habilidade em cada tarefa.
 
-O kit reproduz o método em uma escala pequena. Cada entrada usa o texto de `kit/PADRAO.md` e chama a mesma conferência. Mesmo padrão significa preservar os fatos e a estrutura combinada. A redação continua a cargo de cada modelo.
+No mesmo dia, uma auditoria mostrou que isso não bastava. O Codex tinha a regra certa e mesmo assim publicou 7 guias fora do padrão. O modelo que a habilidade indicava estava velho, sessões abertas havia horas não releram a regra, e nada conferia o guia antes do push. Por isso o método ganhou mais quatro peças:
+
+1. **Uma trava no push.** O git roda a conferência antes de cada envio e barra o que sair do padrão. Vale para o Claude, o Codex, o bot e qualquer agendador, porque fica no git, e não em uma das IAs.
+2. **O mesmo gancho nos dois terminais.** Antes de rodar um comando, o Claude e o Codex passam pela mesma lista de travas, como a que barra modelo local sem aprovação. No Codex, o gancho novo precisa ser aprovado uma vez.
+3. **A mesma regra de retorno.** Ao terminar, a resposta lista tudo o que falta do pedido e onde cada item fica: rodando sozinho, esperando no bot, no terminal ou com você. "Pode fechar o terminal" só vale quando nada depende da sessão.
+4. **Uma conferência de drift das peças.** Além do texto das regras, ela confere as habilidades, os ganchos, a trava e o que o bot lê, e acusa a peça que ficou para trás. Uma auditoria diária mostra os repositórios do dia que saíram do padrão.
+
+O kit reproduz o método em escala pequena. Cada entrada usa o texto de `kit/PADRAO.md` e chama a mesma conferência. Mesmo padrão significa preservar os fatos e a estrutura combinada; a redação continua com cada modelo.
 
 ### Pedido para copiar
 
-> Leia este README e o PLAYBOOK.md. Explique como o mesmo padrão chega ao Claude, ao Codex e ao bot. Mostre o aviso de exemplo e o que a checagem consegue medir. Espere meu sim antes de instalar ou editar algo. Com meu sim, rode os testes e mostre onde eu poderia aplicar o método em uma tarefa recorrente minha.
+> Leia este README e o PLAYBOOK.md. Explique como a mesma regra, a mesma trava e o mesmo gancho chegam ao Claude, ao Codex e ao bot. Mostre o aviso de exemplo e o que a conferência consegue medir. Espere meu sim antes de instalar ou editar algo. Com meu sim, rode os testes e mostre onde eu poderia aplicar o método em uma tarefa recorrente minha.
 
 ## Instalação técnica
 
-Requer Python 3.10 ou mais recente. A verificação local usa a biblioteca padrão, sem dependências externas. Para gerar com IA, instale e autentique as CLIs `claude` e `codex` em suas respectivas contas. O kit é gratuito. O uso das CLIs depende da sua conta. Nenhum serviço de mensagens é necessário no exercício.
+Requer Python 3.10 ou mais recente e git. A verificação local usa a biblioteca padrão, sem dependências externas. Para gerar com IA, instale e autentique as CLIs `claude` e `codex` nas suas contas. O kit é gratuito; o uso das CLIs depende da sua conta. Nenhum serviço de mensagens é necessário no exercício.
 
 ```bash
 git clone https://github.com/inematds/ia-mesmo-padrao.git
@@ -31,7 +38,17 @@ python3 -m unittest discover -s tests -v
 python3 kit/aviso.py conferir kit/caso.json kit/exemplo.txt
 ```
 
-O modo de bot usa a mesma execução chamada por um recebimento local. Para conectar o seu bot já existente, veja o [passo 4 do playbook](PLAYBOOK.md#4-ligue-o-bot-existente).
+Peças do método:
+
+| Peça | Arquivo | Liga como |
+|---|---|---|
+| Regra | `kit/PADRAO.md` | `modelos/CLAUDE.md` e `modelos/AGENTS.md` |
+| Regra de retorno | `kit/AVISOS.md` | os mesmos dois modelos e o prompt do bot |
+| Trava no push | `kit/trava/pre-push` + `.padrao-confere` | `git config core.hooksPath kit/trava` |
+| Gancho nos comandos | `kit/gancho.py` + `kit/travas.json` | `modelos/claude-settings.json` e `modelos/codex-hooks.json` |
+| Conferência de drift | `kit/drift.py` | `python3 kit/drift.py . --bot <prompt-do-bot>` |
+
+O modo de bot usa a mesma execução chamada por um recebimento local. Para conectar o seu bot, veja o [passo 4 do playbook](PLAYBOOK.md#4-ligue-o-bot-existente).
 
 ## O processo, do início ao fim
 
@@ -39,9 +56,12 @@ O modo de bot usa a mesma execução chamada por um recebimento local. Para cone
 2. 🤖 O Claude gera e o programa confere. Rode `python3 kit/aviso.py claude kit/caso.json`.
 3. 🤖 O Codex gera e o programa confere. Rode `python3 kit/aviso.py codex kit/caso.json`.
 4. ⚙️ A entrada do bot usa a mesma regra com o motor indicado. Rode `python3 kit/aviso.py bot kit/caso.json --motor claude`. Troque por `--motor codex` para provar a outra rota.
-5. 🧠 Você lê o impacto e confere se ele é fiel ao pedido. A checagem local valida a estrutura, o serviço, a janela e o canal de acompanhamento. A fidelidade do resumo ainda merece revisão humana.
-6. ⚙️ Ao alterar o padrão, rode `python3 -m unittest discover -s tests -v` e repita o mesmo caso nas três entradas. Os avisos de estado seguem [a regra compartilhada](kit/AVISOS.md).
+5. 🧠 Você liga a trava no push: `git config core.hooksPath kit/trava` e o comando de conferência em `.padrao-confere`.
+6. 🧠 Você liga o mesmo gancho nos dois terminais: `mkdir -p .claude .codex && cp modelos/claude-settings.json .claude/settings.json && cp modelos/codex-hooks.json .codex/hooks.json`. No Codex, aprove o gancho uma vez com `/hooks`.
+7. ⚙️ A conferência de drift diz se alguma peça ficou para trás: `python3 kit/drift.py . --bot <prompt-do-bot>`.
+8. 🧠 Você lê o impacto e confere se ele é fiel ao pedido. A checagem local valida a estrutura, o serviço, a janela e o canal de acompanhamento. A fidelidade do resumo ainda merece revisão humana.
+9. ⚙️ Ao alterar o padrão, rode `python3 -m unittest discover -s tests -v` e repita o mesmo caso nas três entradas. Os avisos de estado seguem [a regra compartilhada](kit/AVISOS.md).
 
 ## Evidência
 
-Os seis testes cobrem a regra compartilhada nas três entradas, formato, dados alterados, entrada inválida, variação de redação e bloqueio da saída reprovada. O guia é a trilha de aprendizado, o playbook ensina a adaptação e o repositório contém o kit funcional.
+Os 15 testes cobrem a regra compartilhada nas três entradas, formato, dados alterados, entrada inválida, variação de redação, bloqueio da saída reprovada, a trava de push (barra, passa, liberação registrada e hook local preservado), o gancho igual para os formatos do Claude e do Codex e a conferência de drift (tudo no lugar e peça faltando). O guia é a trilha de aprendizado, o playbook ensina a adaptação e o repositório contém o kit funcional.

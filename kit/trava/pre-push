@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Trava de push: a mesma conferência para Claude, Codex, bot ou quem mais der push.
+# Lê o comando de conferência do arquivo .padrao-confere na raiz do repo (uma linha).
+# Conferência falhou → o push é barrado e o motivo aparece. Sem .padrao-confere → passa.
+# Liberar conscientemente: PADRAO_LIBERA="<motivo>" git push   (fica em .git/padrao-trava.log)
+# Antes de tudo, devolve a vez ao pre-push local do repo (git-lfs e outros), se existir.
+set -u
+entrada=$(cat)
+gitdir=$(git rev-parse --git-common-dir 2>/dev/null)
+if [ -n "$gitdir" ] && [ -x "$gitdir/hooks/pre-push" ]; then
+  printf '%s\n' "$entrada" | "$gitdir/hooks/pre-push" "$@" || exit $?
+fi
+raiz=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+regra="$raiz/.padrao-confere"
+[ -f "$regra" ] || exit 0
+cmd=$(grep -v '^\s*#' "$regra" | head -1)
+[ -n "$cmd" ] || exit 0
+log="$gitdir/padrao-trava.log"
+saida=$(cd "$raiz" && timeout 120 bash -c "$cmd" 2>&1); rc=$?
+if [ "$rc" = 0 ]; then echo "$(date '+%F %T') ok" >> "$log"; exit 0; fi
+if [ "$rc" = 124 ]; then echo "$(date "+%F %T") tempo-esgotado liberado" >> "$log"; echo "[trava] a conferência passou de 120 s: push LIBERADO sem conferir (registrado em $log)." >&2; exit 0; fi
+if [ -n "${PADRAO_LIBERA:-}" ]; then
+  echo "$(date '+%F %T') LIBERADO motivo=\"$PADRAO_LIBERA\"" >> "$log"; exit 0
+fi
+echo "$(date '+%F %T') BARRADO" >> "$log"
+{
+  echo "Falhou: a conferência do padrão reprovou este push ($cmd)."
+  printf '%s\n' "$saida" | tail -15
+  echo "Corrija e tente de novo, ou libere conscientemente: PADRAO_LIBERA=\"<motivo>\" git push"
+} >&2
+exit 1
