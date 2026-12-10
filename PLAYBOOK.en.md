@@ -113,6 +113,8 @@ def gerar_aviso(dados):
     return processar(dados, lambda pedido: executar("claude", pedido))
 ```
 
+If the bot also pushes, set `PADRAO_AGENTE=bot` in the service environment. Without it, the lock logs the push under the engine that ran underneath (`claude` or `codex`), and the audit does not show the bot.
+
 Choose the engine in the service configuration. Keep the publishing decision outside the generation function. For tasks that produce files, check those files before allowing the publishing workflow to proceed.
 
 ## 5. Standardize status messages and keep them separate from the deliverable

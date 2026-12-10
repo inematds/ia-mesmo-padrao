@@ -113,6 +113,8 @@ def gerar_aviso(dados):
     return processar(dados, lambda pedido: executar("claude", pedido))
 ```
 
+Si el bot también hace push, define `PADRAO_AGENTE=bot` en el entorno del servicio. Sin eso, el freno registra el envío con el nombre del motor que corrió por debajo (`claude` o `codex`), y la auditoría no muestra el bot.
+
 Elige el motor en la configuración del servicio. Mantén la decisión de publicar fuera de la función de generación. En las tareas que producen archivos, verifica esos archivos antes de habilitar el flujo de publicación.
 
 ## 5. Estandariza la respuesta sin mezclar el mensaje y la entrega

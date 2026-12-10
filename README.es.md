@@ -87,7 +87,7 @@ python3 kit/auditar.py . --bot <prompt-de-tu-bot>
 |---|---|---|
 | ¿Alguna pieza quedó atrás? | La verificación de drift: regla, gancho y freno en cada entrada | `[falta] peça fora do lugar` |
 | ¿La verificación pasa ahora? | Ejecuta el comando de `.padrao-confere` | `[falta] conferência reprova agora` |
-| ¿Quién envió qué? | El log del freno, `.git/padrao-trava.log`, contado por agente y resultado | Un agente que nunca aparece no pasa por el freno |
+| ¿Quién envió qué? | El log del freno, `.git/padrao-trava.log`, contado por agente y resultado | Un agente que nunca aparece no pasa por el freno (el bot solo aparece por su nombre con `PADRAO_AGENTE=bot`; si no, sale como el motor que corrió) |
 | ¿Alguien entregó con la regla vieja? | El `padrao=` de cada envío aceptado frente al hash actual de `kit/PADRAO.md` | `[aviso] … versão antiga da regra`: reabre la sesión de ese agente |
 | ¿Alguien esquivó el freno? | `LIBERADO` y `tempo-esgotado` en el log, y si existe la verificación en el servidor | `[aviso] trava furada` con el motivo; `[aviso] sem conferência no servidor` |
 

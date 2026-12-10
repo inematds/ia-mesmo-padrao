@@ -87,7 +87,7 @@ python3 kit/auditar.py . --bot <prompt-do-seu-bot>
 |---|---|---|
 | Alguma peça ficou para trás? | A conferência de drift: regra, gancho e trava em cada entrada | `[falta] peça fora do lugar` |
 | A conferência passa agora? | Roda o comando de `.padrao-confere` | `[falta] conferência reprova agora` |
-| Quem enviou o quê? | O log da trava, `.git/padrao-trava.log`, contado por agente e resultado | Agente que nunca aparece: ele não passa pela trava |
+| Quem enviou o quê? | O log da trava, `.git/padrao-trava.log`, contado por agente e resultado | Agente que nunca aparece: ele não passa pela trava (o bot só aparece pelo nome com `PADRAO_AGENTE=bot`; sem isso, sai como o motor que rodou) |
 | Alguém entregou com a regra velha? | O `padrao=` de cada envio aceito contra o hash atual do `kit/PADRAO.md` | `[aviso] … versão antiga da regra`: reabra a sessão daquele agente |
 | Alguém furou a trava? | `LIBERADO` e `tempo-esgotado` no log, e se existe a conferência no servidor | `[aviso] trava furada` com o motivo; `[aviso] sem conferência no servidor` |
 

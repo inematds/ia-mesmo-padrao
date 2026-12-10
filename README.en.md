@@ -87,7 +87,7 @@ python3 kit/auditar.py . --bot <your-bot-prompt>
 |---|---|---|
 | Did any piece fall behind? | The drift check: rule, hook and lock for each entry point | `[falta] peça fora do lugar` |
 | Does the check pass right now? | Runs the command in `.padrao-confere` | `[falta] conferência reprova agora` |
-| Who pushed what? | The lock log, `.git/padrao-trava.log`, counted by agent and result | An agent that never shows up is not going through the lock |
+| Who pushed what? | The lock log, `.git/padrao-trava.log`, counted by agent and result | An agent that never shows up is not going through the lock (the bot only shows up by name with `PADRAO_AGENTE=bot`; otherwise it appears as the engine that ran) |
 | Did anyone deliver with the old rule? | The `padrao=` of each accepted push against the current `kit/PADRAO.md` hash | `[aviso] … versão antiga da regra`: reopen that agent's session |
 | Did anyone get around the lock? | `LIBERADO` and `tempo-esgotado` in the log, and whether the server check exists | `[aviso] trava furada` with the reason; `[aviso] sem conferência no servidor` |
 
