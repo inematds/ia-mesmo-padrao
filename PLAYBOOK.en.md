@@ -134,6 +134,8 @@ cat .padrao-confere
 
 The `.padrao-confere` file contains one line with the check command, which runs the test suite in this repository. If the check fails, Git blocks the push and reports why. The lock hands control back to the repository's existing local hooks, such as the git-lfs hook. To make a deliberate exception, use `PADRAO_LIBERA="<motivo>" git push`. The exception is recorded in `.git/padrao-trava.log`.
 
+The lock is only as good as its check. At INEMA, the old check did not look at the new guide structure, so the lock would have let a wrong guide through: it was tightened to measure the whole standard. Two rules prevent the same gap here: (1) every item in `PADRAO.md` has a test in `.padrao-confere`; (2) the exception (`PADRAO_LIBERA`, or any "skip the check" option) applies only to a closed list of old cases, never to new work. When the standard changes, keep a single template: move the old one to a history folder so no AI copies it by mistake.
+
 ## 7. Enable the same hook in both terminals
 
 🧠 You enable the hook and approve it once in Codex.

@@ -130,6 +130,8 @@ cat .padrao-confere
 
 O arquivo `.padrao-confere` tem uma linha com o comando de conferência (neste repositório, a suíte de testes). Se a conferência reprovar, o push é barrado e o motivo aparece. A trava devolve a vez aos hooks locais que o repositório já tinha (como o do git-lfs). Para uma exceção consciente, use `PADRAO_LIBERA="<motivo>" git push`, que fica registrado em `.git/padrao-trava.log`.
 
+A trava só vale o que a conferência mede. No INEMA, a conferência antiga não olhava a estrutura nova do guia, e a trava deixaria passar guia errado: ela foi endurecida para medir o padrão inteiro. Duas regras evitam o mesmo buraco aqui: (1) cada item do `PADRAO.md` tem um teste em `.padrao-confere`; (2) a exceção (`PADRAO_LIBERA`, ou uma opção do tipo "pular conferência") vale só para uma lista fechada de casos antigos, nunca para trabalho novo. Quando o padrão mudar, deixe um modelo só: mova o antigo para uma pasta de histórico, para nenhuma IA copiá-lo por engano.
+
 ## 7. Ligue o mesmo gancho nos dois terminais
 
 🧠 Você liga e aprova uma vez no Codex.

@@ -14,12 +14,14 @@ Você usa Claude, Codex e um bot no mesmo trabalho e quer que os três entreguem
 
 Em 9 de dezembro de 2026, o INEMA colocou a regra comum no arquivo global do Claude. O Codex recebeu uma cópia derivada, com uma rotina que avisa quando a fonte muda. O bot v3 passou a mandar Claude e Codex lerem a mesma regra e usarem a mesma habilidade em cada tarefa.
 
-No mesmo dia, uma auditoria mostrou que isso não bastava. O Codex tinha a regra certa e mesmo assim publicou 7 guias fora do padrão. O modelo que a habilidade indicava estava velho, sessões abertas havia horas não releram a regra, e nada conferia o guia antes do push. Por isso o método ganhou mais quatro peças:
+No mesmo dia, uma auditoria mostrou que isso não bastava. O Codex tinha a regra certa e mesmo assim publicou 7 guias fora do padrão. A habilidade ainda apontava o modelo de página antigo, sessões abertas havia horas não releram a regra, a conferência não olhava a estrutura nova do guia e nada conferia nada antes do push. Por isso o método ganhou mais quatro peças:
 
-1. **Uma trava no push.** O git roda a conferência antes de cada envio e barra o que sair do padrão. Vale para o Claude, o Codex, o bot e qualquer agendador, porque fica no git, e não em uma das IAs.
+1. **Uma trava no push.** O git roda a conferência antes de cada envio e barra o que sair do padrão. Vale para o Claude, o Codex, o bot e qualquer agendador, porque fica no git, e não em uma das IAs. A trava só vale o que a conferência mede: a nossa foi endurecida para olhar o padrão inteiro, e a exceção fica registrada e só vale para uma lista fechada de casos antigos.
 2. **O mesmo gancho nos dois terminais.** Antes de rodar um comando, o Claude e o Codex passam pela mesma lista de travas, como a que barra modelo local sem aprovação. No Codex, o gancho novo precisa ser aprovado uma vez.
 3. **A mesma regra de retorno.** Ao terminar, a resposta lista tudo o que falta do pedido e onde cada item fica: rodando sozinho, esperando no bot, no terminal ou com você. "Pode fechar o terminal" só vale quando nada depende da sessão.
 4. **Uma conferência de drift das peças.** Além do texto das regras, ela confere as habilidades, os ganchos, a trava e o que o bot lê, e acusa a peça que ficou para trás. Uma auditoria diária mostra os repositórios do dia que saíram do padrão.
+
+Junto com as peças veio uma limpeza: a habilidade passou a ter um modelo só, e o modelo antigo foi para uma pasta de histórico, onde nenhuma IA o pega por engano.
 
 O kit reproduz o método em escala pequena. Cada entrada usa o texto de `kit/PADRAO.md` e chama a mesma conferência. Mesmo padrão significa preservar os fatos e a estrutura combinada; a redação continua com cada modelo.
 

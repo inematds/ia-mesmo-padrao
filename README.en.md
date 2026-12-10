@@ -14,12 +14,14 @@ You use Claude, Codex and a bot for the same work, and you want all three to del
 
 On December 9, 2026, INEMA put the shared rule in Claude’s global file. Codex received a copy derived from that file, with a routine that alerts you when the source changes. The v3 bot began telling Claude and Codex to read the same rule and use the same skill for each task.
 
-An audit that same day found that Codex had published seven guides that fell outside the standard even though it had the right rule. The AI model specified by the skill was outdated, sessions that had been open for hours hadn’t reread the rule, and the guides went unchecked before the push. INEMA added four components to the method.
+An audit that same day found that Codex had published seven guides that fell outside the standard even though it had the right rule. The skill still pointed to the old page template, sessions that had been open for hours hadn’t reread the rule, the check didn’t look at the new guide structure, and nothing was checked before the push. INEMA added four components to the method.
 
-1. **A push lock.** Git runs the check before each push and blocks anything that falls outside the standard. Because the lock runs in Git, it applies to Claude, Codex, the bot and any scheduler.
+1. **A push lock.** Git runs the check before each push and blocks anything that falls outside the standard. Because the lock runs in Git, it applies to Claude, Codex, the bot and any scheduler. The lock is only as good as the check behind it: ours was tightened to cover the whole standard, and exceptions are logged and only apply to a closed list of old cases.
 2. **The same hook in both terminals.** Before running a command, Claude and Codex check the same list of locks, including one that blocks the use of a local model without approval. Codex requires one-time approval for the new hook.
 3. **The same final response rule.** When the task ends, the response lists everything still outstanding and where each item stands. It says whether the item is running on its own or waiting in the bot, in the terminal or for you. “You can close the terminal” applies only when nothing depends on the session.
 4. **A drift check for all components.** The check covers the rule text, the skills, the hooks, the lock and what the bot reads. It flags any component that has fallen behind. A daily audit shows which repositories fell outside the standard that day.
+
+Along with these components came a cleanup: the skill now has a single template, and the old one moved to a history folder where no AI picks it up by mistake.
 
 The kit reproduces the method on a small scale. Each entry point uses the text in `kit/PADRAO.md` and runs the same check. The shared standard keeps the facts and agreed structure intact while each model chooses its own wording.
 

@@ -14,12 +14,14 @@ Usas Claude, Codex y un bot en el mismo trabajo y quieres que los tres entreguen
 
 El 9 de diciembre de 2026, INEMA puso la regla común en el archivo global de Claude. Codex recibió una copia derivada, con una rutina que avisa cuando cambia la fuente. El bot v3 empezó a indicarles a Claude y Codex que leyeran la misma regla y usaran la misma habilidad en cada tarea.
 
-Ese mismo día, una auditoría mostró que eso no bastaba. Codex tenía la regla correcta y aun así publicó 7 guías fuera del estándar. El modelo que indicaba la habilidad estaba desactualizado, las sesiones que llevaban horas abiertas no volvieron a leer la regla y nada verificaba la guía antes del push. Por eso el método incorporó cuatro piezas más:
+Ese mismo día, una auditoría mostró que eso no bastaba. Codex tenía la regla correcta y aun así publicó 7 guías fuera del estándar. La habilidad todavía apuntaba a la plantilla de página antigua, las sesiones que llevaban horas abiertas no volvieron a leer la regla, la verificación no miraba la estructura nueva de la guía y nada se verificaba antes del push. Por eso el método incorporó cuatro piezas más:
 
-1. **Un freno en el push.** Git ejecuta la verificación antes de cada envío y bloquea lo que se salga del estándar. Se aplica a Claude, Codex, el bot y cualquier programador de tareas, porque está en Git y no en una de las IA.
+1. **Un freno en el push.** Git ejecuta la verificación antes de cada envío y bloquea lo que se salga del estándar. Se aplica a Claude, Codex, el bot y cualquier programador de tareas, porque está en Git y no en una de las IA. El freno vale lo que mide la verificación: la nuestra se endureció para mirar el estándar completo, y las excepciones quedan registradas y solo valen para una lista cerrada de casos antiguos.
 2. **El mismo gancho en ambas terminales.** Antes de ejecutar un comando, Claude y Codex pasan por la misma lista de frenos, como el que bloquea el uso de un modelo local sin aprobación. En Codex, el gancho nuevo debe aprobarse una vez.
 3. **La misma regla de respuesta.** Al terminar, la respuesta enumera todo lo que falta del pedido e indica dónde queda cada elemento: ejecutándose por su cuenta, en espera en el bot, en la terminal o a tu cargo. «Puedes cerrar la terminal» solo se aplica cuando nada depende de la sesión.
 4. **Una verificación de divergencias entre las piezas.** Además del texto de las reglas, verifica las habilidades, los ganchos, el freno y lo que lee el bot, e indica qué pieza se quedó atrás. Una auditoría diaria muestra qué repositorios se salieron del estándar ese día.
+
+Junto con las piezas vino una limpieza: la habilidad pasó a tener una sola plantilla, y la antigua se movió a una carpeta de historial donde ninguna IA la toma por error.
 
 El kit reproduce el método a pequeña escala. Cada punto de entrada usa el texto de `kit/PADRAO.md` y ejecuta la misma verificación. Un mismo estándar significa preservar los hechos y la estructura acordada. Cada modelo conserva su forma de redactar.
 
