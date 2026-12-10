@@ -52,7 +52,7 @@ Components of the method
 | Command hook | `kit/gancho.py` + `kit/travas.json` | `modelos/claude-settings.json` and `modelos/codex-hooks.json` |
 | Drift check | `kit/drift.py` | `python3 kit/drift.py . --bot <prompt-do-bot>` |
 
-Bot mode uses the same execution path when it receives input locally. To connect your bot, see [step 4 of the playbook](PLAYBOOK.en.md#4-ligue-o-bot-existente).
+Bot mode uses the same execution path when it receives input locally. To connect your bot, see [step 4 of the playbook](PLAYBOOK.en.md#4-connect-your-existing-bot).
 
 ## The process, from start to finish
 
@@ -70,7 +70,7 @@ Bot mode uses the same execution path when it receives input locally. To connect
    [ -f .codex/hooks.json ] || cp modelos/codex-hooks.json .codex/hooks.json
    ```
    In Codex, approve the hook once with `/hooks`.
-7. ⚙️ The drift check tells you if any piece fell behind. The kit includes a sample bot prompt: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. The last line should be "Terminei"; each `[falta]` names the piece to fix.
+7. ⚙️ The drift check tells you if any piece fell behind. The kit includes a sample bot prompt: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. The last line should be "Terminei"; each `[falta]` names the piece to fix. Before step 6 it is normal to see `[falta]` lines: those are the pieces you have not set up yet. The programs print their messages in Portuguese ("Terminei" = done, "Falhou" = failed, "falta" = missing, "aviso" = warning).
 8. 🧠 Read the impact statement and check that it reflects the request accurately. The local check validates the structure, the service, the maintenance window and the channel for updates. A person still needs to check that the summary accurately reflects the request.
 9. ⚙️ When you change the standard, run `python3 -m unittest discover -s tests -v` and repeat the same case through all three entry points. Status notices follow [the shared rule](kit/AVISOS.md).
 10. ⚙️ To audit, run `python3 kit/auditar.py . --bot modelos/bot-prompt.md` (see "How to audit" below). Schedule the command to keep watching.

@@ -52,7 +52,7 @@ Piezas del método:
 | Gancho en los comandos | `kit/gancho.py` + `kit/travas.json` | `modelos/claude-settings.json` y `modelos/codex-hooks.json` |
 | Verificación de divergencias | `kit/drift.py` | `python3 kit/drift.py . --bot <prompt-do-bot>` |
 
-El modo de bot usa la misma ejecución al recibir una solicitud local. Para conectar tu bot, consulta el [paso 4 del playbook](PLAYBOOK.es.md#4-ligue-o-bot-existente).
+El modo de bot usa la misma ejecución al recibir una solicitud local. Para conectar tu bot, consulta el [paso 4 del playbook](PLAYBOOK.es.md#4-conecta-el-bot-existente).
 
 ## El proceso, de principio a fin
 
@@ -70,7 +70,7 @@ El modo de bot usa la misma ejecución al recibir una solicitud local. Para cone
    [ -f .codex/hooks.json ] || cp modelos/codex-hooks.json .codex/hooks.json
    ```
    En Codex, apruébalo una vez con `/hooks`.
-7. ⚙️ La verificación de drift dice si alguna pieza quedó atrás. El kit trae un prompt de bot de ejemplo: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. La última línea debe ser "Terminei"; cada `[falta]` indica la pieza a corregir.
+7. ⚙️ La verificación de drift dice si alguna pieza quedó atrás. El kit trae un prompt de bot de ejemplo: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. La última línea debe ser "Terminei"; cada `[falta]` indica la pieza a corregir. Antes del paso 6 es normal ver líneas `[falta]`: son las piezas que todavía no conectaste. Los programas escriben sus mensajes en portugués ("Terminei" = terminé, "Falhou" = falló, "falta" = falta, "aviso" = aviso).
 8. 🧠 Lee el impacto y verifica que sea fiel a lo solicitado. La verificación local valida la estructura, el servicio, la ventana de tiempo y el canal de seguimiento. La fidelidad del resumen aún merece una revisión humana.
 9. ⚙️ Al cambiar el estándar, ejecuta `python3 -m unittest discover -s tests -v` y repite el mismo caso en los tres puntos de entrada. Los avisos de estado siguen [la regla compartida](kit/AVISOS.md).
 10. ⚙️ Para auditar, ejecuta `python3 kit/auditar.py . --bot modelos/bot-prompt.md` (ver "Cómo auditar" abajo). Programa el comando para seguir siempre.

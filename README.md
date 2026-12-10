@@ -70,7 +70,7 @@ O modo de bot usa a mesma execução chamada por um recebimento local. Para cone
    [ -f .codex/hooks.json ] || cp modelos/codex-hooks.json .codex/hooks.json
    ```
    No Codex, aprove o gancho uma vez com `/hooks`.
-7. ⚙️ A conferência de drift diz se alguma peça ficou para trás. O kit traz um prompt de bot de exemplo: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. A última linha deve ser "Terminei"; cada `[falta]` diz qual peça corrigir.
+7. ⚙️ A conferência de drift diz se alguma peça ficou para trás. O kit traz um prompt de bot de exemplo: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. A última linha deve ser "Terminei"; cada `[falta]` diz qual peça corrigir. Antes do passo 6 é normal ver `[falta]`: são as peças que você ainda não ligou.
 8. 🧠 Você lê o impacto e confere se ele é fiel ao pedido. A checagem local valida a estrutura, o serviço, a janela e o canal de acompanhamento. A fidelidade do resumo ainda merece revisão humana.
 9. ⚙️ Ao alterar o padrão, rode `python3 -m unittest discover -s tests -v` e repita o mesmo caso nas três entradas. Os avisos de estado seguem [a regra compartilhada](kit/AVISOS.md).
 10. ⚙️ Para auditar, rode `python3 kit/auditar.py . --bot modelos/bot-prompt.md` (veja "Como auditar" abaixo). Agende o comando para acompanhar sempre.

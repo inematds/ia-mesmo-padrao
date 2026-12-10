@@ -281,7 +281,14 @@
 #resultado-verificador{margin-top:16px;overflow-wrap:anywhere}
 #resultado-verificador:empty,#resultado-verificador strong:empty,#resultado-verificador p:empty{display:none}
 #resultado-verificador p{white-space:pre-wrap;margin:6px 0 0}
-.exemplo-kit{display:grid;align-content:center;min-height:160px}.exemplo-kit p{margin-top:12px}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.passos li{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 .88rem Sora,sans-serif;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);opacity:.35;transition:opacity .25s,border-color .25s,background .25s}
+.passos li .v{font:700 .85rem "JetBrains Mono",monospace;text-align:right;opacity:0;transition:opacity .25s}
+.passos li.on{opacity:1}.passos li.on .v{opacity:1}
+.passos li.cur{border-color:var(--amb)}
+.passos li.on.ok .v{color:var(--ok)}
+.passos li.on.mal{border-color:var(--bad);background:var(--badbg)}.passos li.on.mal .v{color:var(--bad)}
+.scan[data-anim].fim .veredito{opacity:1}
 .publicos{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:620px){.publicos{grid-template-columns:1fr}}
 </style>
@@ -321,13 +328,15 @@
   </div>
 </div></section>
 <section id="jeitos"><div class="wrap">
-  <p class="kicker">Las tres partes</p><h2>Una regla, tres entradas, una revisión</h2>
-  <div class="col"><h3>Cómo Nei unió las tres herramientas</h3><p>En INEMA, la regla principal está en Claude. Cuando cambia, se vuelve a generar la copia que lee Codex y se compara con la fuente, y el bot del equipo le indica al motor elegido que siga la misma regla. El 9 de diciembre, una auditoría mostró que eso no bastaba: Codex tenía la regla correcta y publicó 7 guías fuera del estándar porque la habilidad todavía apuntaba a la plantilla de página antigua, la verificación no miraba la estructura nueva y nada se verificaba antes del envío. Desde entonces, el mismo freno en el push, el mismo gancho en los comandos y la misma regla para devolver resultados se aplican a los tres, y una verificación diaria muestra qué pieza se quedó desactualizada. El kit aplica la misma idea a un aviso sencillo.</p></div>
+  <p class="kicker">Las piezas</p><h2>Una regla, tres entradas, un freno, una auditoría</h2>
+  <div class="col"><h3>Cómo Nei Maldaner unió las tres herramientas en INEMA</h3><p>En INEMA, la regla principal está en Claude. Cuando cambia, se vuelve a generar la copia que lee Codex y se compara con la fuente, y el bot del equipo le indica al motor elegido que siga la misma regla. El 9 de diciembre, una auditoría mostró que eso no bastaba: Codex tenía la regla correcta y publicó 7 guías fuera del estándar porque la habilidad todavía apuntaba a la plantilla de página antigua, la verificación no miraba la estructura nueva y nada se verificaba antes del envío. Desde entonces, el mismo freno en el push, el mismo gancho en los comandos y la misma regla para devolver resultados se aplican a los tres, y una verificación diaria muestra qué pieza se quedó desactualizada. El kit aplica la misma idea a un aviso sencillo.</p></div>
   <div class="jeitos-l">
-    <article class="jeito-l"><div class="scan exemplo-kit"><span class="lbl">El aviso debe incluir</span><p>Servicio · Ventana de mantenimiento · Impacto · Próximo paso</p></div><div class="jl-txt"><h3>La regla</h3><p class="bom">Pon por escrito lo que ya le pides a tu equipo.</p><p>El aviso tiene cuatro campos. La ventana de mantenimiento debe aparecer tal como la indicaste, porque quien lea el aviso usará ese horario para organizarse.</p></div></article>
-    <article class="jeito-l"><div class="scan exemplo-kit"><span class="lbl">La misma solicitud llega de tres maneras</span><p>Claude · Codex · bot</p></div><div class="jl-txt"><h3>Las entradas</h3><p class="bom">Tú eliges por dónde hacer la solicitud.</p><p>En INEMA, Claude usa la regla principal, Codex recibe una copia actualizada y el bot le indica al motor que siga la regla. En el kit, los tres reciben la misma instrucción para el aviso.</p></div></article>
-    <article class="jeito-l"><div class="scan exemplo-kit"><span class="lbl">La solicitud indica las 19:00 y la IA devuelve las 18:00</span><p><strong>La revisión falló.</strong> La ventana de mantenimiento difiere de la solicitada.</p></div><div class="jl-txt"><h3>La verificación</h3><p class="bom">Haz que el programa señale el error.</p><p>Un error de horario se detecta antes de la entrega. Si el aviso supera la verificación, quien lo lea todavía puede comprobar que la frase sobre el impacto refleje el dato correcto.</p></div></article>
-    <article class="jeito-l"><div class="scan exemplo-kit"><span class="lbl">El push con la entrega rechazada</span><p><strong>Bloqueado.</strong> La entrega no superó la verificación. Corrígela y vuelve a enviarla.</p></div><div class="jl-txt"><h3>El freno y el gancho</h3><p class="bom">Aplica el estándar sin depender de la memoria de la IA.</p><p>El freno está en Git y ejecuta la verificación antes de cada envío. El gancho está en las dos terminales y bloquea los comandos prohibidos con el mismo mensaje. Ambos se aplican a cualquier IA que uses.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">ejemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">El aviso de mantenimiento, campo por campo</p><ol class="passos"><li class="ok"><span>Servicio</span><span class="v">Portal del alumno</span></li><li class="ok"><span>Ventana</span><span class="v">sáb 19–21 h</span></li><li class="ok"><span>Impacto</span><span class="v">login caído</span></li><li class="ok"><span>Próximo paso</span><span class="v">status.escuela</span></li></ol><p class="veredito k">Completo: los cuatro campos están.</p></div><div class="jl-txt"><h3>La regla</h3><p class="bom">Pon por escrito lo que ya le pides a tu equipo.</p><p>El aviso tiene cuatro campos. La ventana de mantenimiento debe aparecer tal como la indicaste, porque quien lea el aviso usará ese horario para organizarse.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">ejemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">El mismo pedido, tres entradas</p><ol class="passos"><li class="ok"><span>Claude</span><span class="v">lee la misma regla</span></li><li class="ok"><span>Codex</span><span class="v">lee la misma regla</span></li><li class="ok"><span>Bot → motor</span><span class="v">lee la misma regla</span></li></ol><p class="veredito k">3 de 3 entradas con la misma regla.</p></div><div class="jl-txt"><h3>Las entradas</h3><p class="bom">Tú eliges por dónde hacer la solicitud.</p><p>En INEMA, Claude usa la regla principal, Codex recibe una copia actualizada y el bot le indica al motor que siga la regla. En el kit, los tres reciben la misma instrucción para el aviso.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">ejemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">El pedido dice 19 h; la IA devolvió 18 h</p><ol class="passos"><li class="ok"><span>Servicio</span><span class="v">igual al pedido</span></li><li class="neutro"><span>Ventana pedida</span><span class="v">sáb 19–21 h</span></li><li class="mal"><span>Ventana entregada</span><span class="v">sáb 18–20 h</span></li></ol><p class="veredito s">La revisión falló: ventana distinta del pedido.</p></div><div class="jl-txt"><h3>La verificación</h3><p class="bom">Haz que el programa señale el error.</p><p>Un error de horario se detecta antes de la entrega. Si el aviso supera la verificación, quien lo lea todavía puede comprobar que la frase sobre el impacto refleje el dato correcto.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">ejemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">Un envío con la entrega reprobada</p><ol class="passos"><li class="neutro"><span>Quién envía</span><span class="v">Codex</span></li><li class="ok"><span>Versión de la regla</span><span class="v">la de hoy</span></li><li class="mal"><span>Verificación</span><span class="v">reprobó</span></li><li class="mal"><span>Envío</span><span class="v">bloqueado</span></li></ol><p class="veredito s">Bloqueado y registrado: quién, versión y motivo.</p></div><div class="jl-txt"><h3>El freno y el gancho</h3><p class="bom">Aplica el estándar sin depender de la memoria de la IA.</p><p>El freno está en Git y ejecuta la verificación antes de cada envío. El gancho está en las dos terminales y bloquea los comandos prohibidos con el mismo mensaje. Ambos se aplican a cualquier IA que uses.</p></div></article>
+  
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">ejemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">Los envíos de la semana, en un solo informe</p><ol class="passos"><li class="ok"><span>Piezas en su lugar</span><span class="v">5 de 5</span></li><li class="neutro"><span>Quién envió</span><span class="v">Claude 7 · Codex 4 · bot 2</span></li><li class="mal"><span>Con la regla vieja</span><span class="v">1 envío</span></li><li class="ok"><span>Freno esquivado</span><span class="v">0</span></li></ol><p class="veredito a">Atención: reabre la sesión que usó la regla vieja.</p></div><div class="jl-txt"><h3>La auditoría</h3><p class="bom">Mira quién envió qué y si alguien se saltó la regla.</p><p>Un informe responde cinco preguntas: si alguna pieza quedó atrás, si la verificación pasa, quién envió cada entrega, si alguien entregó con la regla vieja y si alguien esquivó el freno. La misma verificación también corre en el servidor de GitHub, por si alguien apaga el freno de la máquina. El comando está en la sección "Cómo auditar" del README.</p></div></article>
   </div>
   <div class="tabela-wrap"><table class="tabela"><thead><tr><th scope="col">Entrada</th><th scope="col">Cómo llega</th><th scope="col">Qué usa</th></tr></thead><tbody>
   <tr><th scope="row">Claude</th><td>Solicitud en la terminal</td><td>La regla del aviso y la revisión</td></tr>
@@ -357,7 +366,7 @@
 <a href="../assets/aviso-teste.png">Ver el resultado del caso de prueba</a><figure class="largo"><img src="../assets/aviso-teste.png" alt="Resultado de la simulación local del bot con el aviso de mantenimiento." loading="lazy" width="1280" height="720"></figure>
 <p class="sub">Video en producción. Mientras tanto, revisa el resultado de la prueba a continuación.</p></div></section>
 <section id="prova"><div class="wrap"><p class="kicker">Resultados</p><h2>El mismo caso se verificó por las tres vías</h2>
-  <div class="numeros"><div class="numero"><b>3 de 3</b><span>entradas pasaron por el verificador el 9 de diciembre de 2026. Claude y Codex se ejecutaron desde sus interfaces de línea de comandos, y el bot se simuló localmente con Claude.</span></div><div class="numero"><b>15 de 15</b><span>pruebas automatizadas se superaron. Las pruebas cambian el horario, bloquean un envío rechazado y envían el mismo comando prohibido en los formatos de Claude y Codex.</span></div><div class="numero"><b>1 freno, 2 terminales</b><span>en INEMA, el 9 de diciembre de 2026, el mismo gancho que usa Claude bloqueó un comando real en Codex.</span></div></div>
+  <div class="numeros"><div class="numero"><b>3 de 3</b><span>entradas pasaron por el verificador el 9 de diciembre de 2026. Claude y Codex se ejecutaron desde sus interfaces de línea de comandos, y el bot se simuló localmente con Claude.</span></div><div class="numero"><b>22 de 22</b><span>pruebas automatizadas se superaron. Las pruebas cambian el horario, bloquean un envío rechazado, envían el mismo comando prohibido en los formatos de Claude y Codex, revisan el registro de quién envió y ejecutan la auditoría.</span></div><div class="numero"><b>1 freno, 2 terminales</b><span>en INEMA, el 9 de diciembre de 2026, el mismo gancho que usa Claude bloqueó un comando real en Codex.</span></div></div>
 <p><a href="https://github.com/inematds/ia-mesmo-padrao/tree/main/provas">Lee las cuatro salidas de la prueba</a></p></div></section>
 <section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Preguntas</p><h2>Antes de ponerlo en uso</h2>
   <div class="faq"><details><summary>¿Necesito crear un bot en Telegram?</summary><p>Puedes hacer la prueba en tu computadora. El modo bot del kit simula el reenvío de un mensaje al motor y devuelve un resultado en la terminal. El playbook explica dónde conectar la prueba con el bot que ya tienes.</p></details>
@@ -402,6 +411,34 @@ var T={temaClaro:'Tema claro',temaEscuro:'Tema oscuro',copiado:'Copiado',avisoCo
       setTimeout(fim(falhou),1500);
     }else{ falhou(); }
   });
+})();
+</script>
+<script>
+/* Peças animadas: um loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PASSO=750, FIM=2800;
+  var cenas=[].slice.call(document.querySelectorAll('[data-anim]')).map(function(el){
+    var lis=[].slice.call(el.querySelectorAll('.passos li')), btn=el.querySelector('[data-btn]');
+    var s={el:el,lis:lis,btn:btn,t:0,vis:false,play:!reduz,total:lis.length*PASSO+FIM};
+    btn.onclick=function(){ if(reduz||s.t>=s.total-1){ s.t=0; s.play=true; } else s.play=!s.play; btn.textContent=s.play?T.pausar:T.repetir; kick(); };
+    if(reduz){ btn.textContent=T.repetir; desenha(s,s.total-1); } else desenha(s,0);
+    return s;
+  });
+  function desenha(s,t){ var k=Math.floor(t/PASSO);
+    s.lis.forEach(function(li,i){ li.classList.toggle('on',i<k); li.classList.toggle('cur',i===k); });
+    s.el.classList.toggle('fim',k>=s.lis.length); }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){ if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){ rodando=true; ult=performance.now(); requestAnimationFrame(loop); } }
+  function loop(now){ var dt=Math.min(64,now-ult); ult=now; var algum=false;
+    cenas.forEach(function(s){ if(!s.vis||!s.play) return; algum=true; s.t+=dt;
+      if(reduz&&s.t>=s.total-1){ s.t=s.total-1; s.play=false; s.btn.textContent=T.repetir; }
+      else if(s.t>=s.total) s.t=0;
+      desenha(s,s.t); });
+    if(algum) requestAnimationFrame(loop); else rodando=false; }
+  kick();
 })();
 </script>
 </body>

@@ -281,7 +281,14 @@
 #resultado-verificador{margin-top:16px;overflow-wrap:anywhere}
 #resultado-verificador:empty,#resultado-verificador strong:empty,#resultado-verificador p:empty{display:none}
 #resultado-verificador p{white-space:pre-wrap;margin:6px 0 0}
-.exemplo-kit{display:grid;align-content:center;min-height:160px}.exemplo-kit p{margin-top:12px}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.passos li{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 .88rem Sora,sans-serif;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);opacity:.35;transition:opacity .25s,border-color .25s,background .25s}
+.passos li .v{font:700 .85rem "JetBrains Mono",monospace;text-align:right;opacity:0;transition:opacity .25s}
+.passos li.on{opacity:1}.passos li.on .v{opacity:1}
+.passos li.cur{border-color:var(--amb)}
+.passos li.on.ok .v{color:var(--ok)}
+.passos li.on.mal{border-color:var(--bad);background:var(--badbg)}.passos li.on.mal .v{color:var(--bad)}
+.scan[data-anim].fim .veredito{opacity:1}
 .publicos{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:620px){.publicos{grid-template-columns:1fr}}
 </style>
@@ -321,13 +328,15 @@
   </div>
 </div></section>
 <section id="jeitos"><div class="wrap">
-  <p class="kicker">As três partes</p><h2>Uma regra, três entradas, uma revisão</h2>
-  <div class="col"><h3>Como o Nei juntou as três ferramentas</h3><p>No INEMA, a regra principal fica no Claude. Quando ela muda, a cópia que o Codex lê é gerada de novo e comparada com a fonte, e o bot da equipe manda o motor escolhido seguir a mesma regra. Em 9 de dezembro, uma auditoria mostrou que isso não bastava: o Codex tinha a regra certa e publicou 7 guias fora do padrão, porque a habilidade ainda apontava o modelo de página antigo, a conferência não olhava a estrutura nova e nada conferia antes do envio. Desde então, a mesma trava no push, o mesmo gancho nos comandos e a mesma regra de retorno valem para os três, e uma conferência diária mostra a peça que ficou para trás. O kit usa a mesma ideia em um aviso simples.</p></div>
+  <p class="kicker">As peças</p><h2>Uma regra, três entradas, uma trava, uma auditoria</h2>
+  <div class="col"><h3>Como o Nei Maldaner juntou as três ferramentas no INEMA</h3><p>No INEMA, a regra principal fica no Claude. Quando ela muda, a cópia que o Codex lê é gerada de novo e comparada com a fonte, e o bot da equipe manda o motor escolhido seguir a mesma regra. Em 9 de dezembro, uma auditoria mostrou que isso não bastava: o Codex tinha a regra certa e publicou 7 guias fora do padrão, porque a habilidade ainda apontava o modelo de página antigo, a conferência não olhava a estrutura nova e nada conferia antes do envio. Desde então, a mesma trava no push, o mesmo gancho nos comandos e a mesma regra de retorno valem para os três, e uma conferência diária mostra a peça que ficou para trás. O kit usa a mesma ideia em um aviso simples.</p></div>
   <div class="jeitos-l">
-    <article class="jeito-l"><div class="scan exemplo-kit"><span class="lbl">O aviso precisa ter</span><p>Serviço · Janela · Impacto · Próximo passo</p></div><div class="jl-txt"><h3>A regra</h3><p class="bom">Ponha em palavras o que você já cobra da equipe.</p><p>O aviso tem quatro campos. A janela precisa sair do jeito que você informou, porque o leitor vai usar aquele horário para se planejar.</p></div></article>
-    <article class="jeito-l"><div class="scan exemplo-kit"><span class="lbl">O mesmo pedido chega de três formas</span><p>Claude · Codex · bot</p></div><div class="jl-txt"><h3>As entradas</h3><p class="bom">Você escolhe por onde pedir.</p><p>No INEMA, o Claude usa a regra principal, o Codex recebe uma cópia atualizada e o bot orienta o motor a seguir a regra. No kit, todos recebem a mesma instrução para o aviso.</p></div></article>
-    <article class="jeito-l"><div class="scan exemplo-kit"><span class="lbl">O pedido diz 19h e a IA devolve 18h</span><p><strong>Revisão falhou.</strong> Janela diferente do pedido.</p></div><div class="jl-txt"><h3>A conferência</h3><p class="bom">Faça o programa apontar o que está errado.</p><p>Um erro de horário aparece antes da entrega. Se o aviso passou, o leitor ainda pode conferir se a frase sobre o impacto conta o fato certo.</p></div></article>
-    <article class="jeito-l"><div class="scan exemplo-kit"><span class="lbl">O push com a entrega reprovada</span><p><strong>Barrado.</strong> A conferência reprovou; corrija e envie de novo.</p></div><div class="jl-txt"><h3>A trava e o gancho</h3><p class="bom">Faça o padrão valer sem depender da memória da IA.</p><p>A trava fica no git e roda a conferência antes de cada envio. O gancho fica nos dois terminais e barra os comandos proibidos com a mesma mensagem. Os dois valem para qualquer IA que você usar.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">O aviso de manutenção, campo por campo</p><ol class="passos"><li class="ok"><span>Serviço</span><span class="v">Portal do aluno</span></li><li class="ok"><span>Janela</span><span class="v">sáb 19h–21h</span></li><li class="ok"><span>Impacto</span><span class="v">login fora do ar</span></li><li class="ok"><span>Próximo passo</span><span class="v">status.escola</span></li></ol><p class="veredito k">Completo: os quatro campos estão lá.</p></div><div class="jl-txt"><h3>A regra</h3><p class="bom">Ponha em palavras o que você já cobra da equipe.</p><p>O aviso tem quatro campos. A janela precisa sair do jeito que você informou, porque o leitor vai usar aquele horário para se planejar.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">O mesmo pedido, três entradas</p><ol class="passos"><li class="ok"><span>Claude</span><span class="v">lê a mesma regra</span></li><li class="ok"><span>Codex</span><span class="v">lê a mesma regra</span></li><li class="ok"><span>Bot → motor</span><span class="v">lê a mesma regra</span></li></ol><p class="veredito k">3 de 3 entradas com a mesma regra.</p></div><div class="jl-txt"><h3>As entradas</h3><p class="bom">Você escolhe por onde pedir.</p><p>No INEMA, o Claude usa a regra principal, o Codex recebe uma cópia atualizada e o bot orienta o motor a seguir a regra. No kit, todos recebem a mesma instrução para o aviso.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">O pedido diz 19h; a IA devolveu 18h</p><ol class="passos"><li class="ok"><span>Serviço</span><span class="v">igual ao pedido</span></li><li class="neutro"><span>Janela no pedido</span><span class="v">sáb 19h–21h</span></li><li class="mal"><span>Janela na entrega</span><span class="v">sáb 18h–20h</span></li></ol><p class="veredito s">Revisão falhou: janela diferente do pedido.</p></div><div class="jl-txt"><h3>A conferência</h3><p class="bom">Faça o programa apontar o que está errado.</p><p>Um erro de horário aparece antes da entrega. Se o aviso passou, o leitor ainda pode conferir se a frase sobre o impacto conta o fato certo.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">Um envio com a entrega reprovada</p><ol class="passos"><li class="neutro"><span>Quem envia</span><span class="v">Codex</span></li><li class="ok"><span>Versão da regra</span><span class="v">a de hoje</span></li><li class="mal"><span>Conferência</span><span class="v">reprovou</span></li><li class="mal"><span>Envio</span><span class="v">barrado</span></li></ol><p class="veredito s">Barrado e registrado: quem, versão e motivo.</p></div><div class="jl-txt"><h3>A trava e o gancho</h3><p class="bom">Faça o padrão valer sem depender da memória da IA.</p><p>A trava fica no git e roda a conferência antes de cada envio. O gancho fica nos dois terminais e barra os comandos proibidos com a mesma mensagem. Os dois valem para qualquer IA que você usar.</p></div></article>
+  
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">Os envios da semana, num relatório só</p><ol class="passos"><li class="ok"><span>Peças no lugar</span><span class="v">5 de 5</span></li><li class="neutro"><span>Quem enviou</span><span class="v">Claude 7 · Codex 4 · bot 2</span></li><li class="mal"><span>Com a regra velha</span><span class="v">1 envio</span></li><li class="ok"><span>Trava furada</span><span class="v">0</span></li></ol><p class="veredito a">Atenção: reabra a sessão que usou a regra velha.</p></div><div class="jl-txt"><h3>A auditoria</h3><p class="bom">Veja quem enviou o quê e se alguém fugiu da regra.</p><p>Um relatório responde cinco perguntas: se alguma peça ficou para trás, se a conferência passa, quem enviou cada entrega, se alguém entregou com a regra velha e se alguém furou a trava. A mesma conferência também roda no servidor do GitHub, para quem desligar a trava da máquina. O comando está na seção "Como auditar" do README.</p></div></article>
   </div>
   <div class="tabela-wrap"><table class="tabela"><thead><tr><th scope="col">Entrada</th><th scope="col">Como chega</th><th scope="col">O que usa</th></tr></thead><tbody>
   <tr><th scope="row">Claude</th><td>Pedido no terminal</td><td>A regra do aviso e a revisão</td></tr>
@@ -357,7 +366,7 @@
 <a href="assets/aviso-teste.png">Ver a saída do caso de teste</a><figure class="largo"><img src="assets/aviso-teste.png" alt="Saída da simulação local do bot com o aviso de manutenção." loading="lazy" width="1280" height="720"></figure>
 <p class="sub">Vídeo em produção. Enquanto isso, confira a saída do teste abaixo.</p></div></section>
 <section id="prova"><div class="wrap"><p class="kicker">Medido</p><h2>O mesmo caso foi conferido nos três caminhos</h2>
-  <div class="numeros"><div class="numero"><b>3 de 3</b><span>entradas passaram pelo conferidor em 09/12/2026. Claude e Codex rodaram nos terminais, e o bot foi simulado localmente com Claude.</span></div><div class="numero"><b>15 de 15</b><span>testes automatizados passaram. Eles trocam o horário, barram um envio reprovado e mandam o mesmo comando proibido nos formatos do Claude e do Codex.</span></div><div class="numero"><b>1 trava, 2 terminais</b><span>no INEMA, em 09/12/2026, o Codex foi barrado pelo mesmo gancho do Claude num comando real.</span></div></div>
+  <div class="numeros"><div class="numero"><b>3 de 3</b><span>entradas passaram pelo conferidor em 09/12/2026. Claude e Codex rodaram nos terminais, e o bot foi simulado localmente com Claude.</span></div><div class="numero"><b>22 de 22</b><span>testes automatizados passaram. Eles trocam o horário, barram um envio reprovado, mandam o mesmo comando proibido nos formatos do Claude e do Codex, conferem o registro de quem enviou e rodam a auditoria.</span></div><div class="numero"><b>1 trava, 2 terminais</b><span>no INEMA, em 09/12/2026, o Codex foi barrado pelo mesmo gancho do Claude num comando real.</span></div></div>
 <p><a href="https://github.com/inematds/ia-mesmo-padrao/tree/main/provas">Leia as quatro saídas da prova</a></p></div></section>
 <section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Perguntas</p><h2>Antes de colocar em uso</h2>
   <div class="faq"><details><summary>Preciso criar um bot no Telegram?</summary><p>Você pode fazer a prova no computador. O modo bot do kit imita o encaminhamento de uma mensagem para o motor e devolve um resultado no terminal. O playbook explica onde ligar a prova ao seu bot existente.</p></details>
@@ -402,6 +411,34 @@ var T={temaClaro:'Tema claro',temaEscuro:'Tema escuro',copiado:'Copiado',avisoCo
       setTimeout(fim(falhou),1500);
     }else{ falhou(); }
   });
+})();
+</script>
+<script>
+/* Peças animadas: um loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PASSO=750, FIM=2800;
+  var cenas=[].slice.call(document.querySelectorAll('[data-anim]')).map(function(el){
+    var lis=[].slice.call(el.querySelectorAll('.passos li')), btn=el.querySelector('[data-btn]');
+    var s={el:el,lis:lis,btn:btn,t:0,vis:false,play:!reduz,total:lis.length*PASSO+FIM};
+    btn.onclick=function(){ if(reduz||s.t>=s.total-1){ s.t=0; s.play=true; } else s.play=!s.play; btn.textContent=s.play?T.pausar:T.repetir; kick(); };
+    if(reduz){ btn.textContent=T.repetir; desenha(s,s.total-1); } else desenha(s,0);
+    return s;
+  });
+  function desenha(s,t){ var k=Math.floor(t/PASSO);
+    s.lis.forEach(function(li,i){ li.classList.toggle('on',i<k); li.classList.toggle('cur',i===k); });
+    s.el.classList.toggle('fim',k>=s.lis.length); }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){ if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){ rodando=true; ult=performance.now(); requestAnimationFrame(loop); } }
+  function loop(now){ var dt=Math.min(64,now-ult); ult=now; var algum=false;
+    cenas.forEach(function(s){ if(!s.vis||!s.play) return; algum=true; s.t+=dt;
+      if(reduz&&s.t>=s.total-1){ s.t=s.total-1; s.play=false; s.btn.textContent=T.repetir; }
+      else if(s.t>=s.total) s.t=0;
+      desenha(s,s.t); });
+    if(algum) requestAnimationFrame(loop); else rodando=false; }
+  kick();
 })();
 </script>
 </body>
