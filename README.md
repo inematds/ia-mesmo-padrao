@@ -23,6 +23,8 @@ No mesmo dia, uma auditoria mostrou que isso não bastava. O Codex tinha a regra
 
 Junto com as peças veio uma limpeza: a habilidade passou a ter um modelo só, e o modelo antigo foi para uma pasta de histórico, onde nenhuma IA o pega por engano.
 
+A trava registra, em cada envio, quem enviou e a versão da regra que estava valendo, e o modelo `modelos/github-padrao.yml` roda a mesma conferência no servidor, para o caso de alguém desligar a trava local.
+
 O kit reproduz o método em escala pequena. Cada entrada usa o texto de `kit/PADRAO.md` e chama a mesma conferência. Mesmo padrão significa preservar os fatos e a estrutura combinada; a redação continua com cada modelo.
 
 ### Pedido para copiar

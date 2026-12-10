@@ -3,6 +3,8 @@
 # Lê o comando de conferência do arquivo .padrao-confere na raiz do repo (uma linha).
 # Conferência falhou → o push é barrado e o motivo aparece. Sem .padrao-confere → passa.
 # Liberar conscientemente: PADRAO_LIBERA="<motivo>" git push   (fica em .git/padrao-trava.log)
+# Cada linha do log diz o resultado, quem enviou (agente=), a versão da regra (padrao=, hash do kit/PADRAO.md)
+# e o commit. Quem enviou: PADRAO_AGENTE, se definido; senão claude (CLAUDECODE=1), codex (CODEX_HOME) ou humano.
 # Antes de tudo, devolve a vez ao pre-push local do repo (git-lfs e outros), se existir.
 set -u
 entrada=$(cat)
@@ -16,13 +18,20 @@ regra="$raiz/.padrao-confere"
 cmd=$(grep -v '^\s*#' "$regra" | head -1)
 [ -n "$cmd" ] || exit 0
 log="$gitdir/padrao-trava.log"
+agente=${PADRAO_AGENTE:-}
+[ -n "$agente" ] || { [ -n "${CLAUDECODE:-}" ] && agente=claude; }
+[ -n "$agente" ] || { [ -n "${CODEX_HOME:-}${CODEX_SANDBOX:-}" ] && agente=codex; }
+[ -n "$agente" ] || agente=humano
+padrao=$( { sha256sum "$raiz/kit/PADRAO.md" 2>/dev/null || sha256sum "$regra"; } | cut -c1-12)
+commit=$(git rev-parse --short HEAD 2>/dev/null)
+quem="agente=$agente padrao=$padrao commit=$commit"
 saida=$(cd "$raiz" && timeout 120 bash -c "$cmd" 2>&1); rc=$?
-if [ "$rc" = 0 ]; then echo "$(date '+%F %T') ok" >> "$log"; exit 0; fi
-if [ "$rc" = 124 ]; then echo "$(date "+%F %T") tempo-esgotado liberado" >> "$log"; echo "[trava] a conferência passou de 120 s: push LIBERADO sem conferir (registrado em $log)." >&2; exit 0; fi
+if [ "$rc" = 0 ]; then echo "$(date '+%F %T') ok $quem" >> "$log"; exit 0; fi
+if [ "$rc" = 124 ]; then echo "$(date "+%F %T") tempo-esgotado liberado $quem" >> "$log"; echo "[trava] a conferência passou de 120 s: push LIBERADO sem conferir (registrado em $log)." >&2; exit 0; fi
 if [ -n "${PADRAO_LIBERA:-}" ]; then
-  echo "$(date '+%F %T') LIBERADO motivo=\"$PADRAO_LIBERA\"" >> "$log"; exit 0
+  echo "$(date '+%F %T') LIBERADO $quem motivo=\"$PADRAO_LIBERA\"" >> "$log"; exit 0
 fi
-echo "$(date '+%F %T') BARRADO" >> "$log"
+echo "$(date '+%F %T') BARRADO $quem motivo=\"$(printf '%s' "$saida" | tail -1 | tr -d '"' | cut -c1-120)\"" >> "$log"
 {
   echo "Falhou: a conferência do padrão reprovou este push ($cmd)."
   printf '%s\n' "$saida" | tail -15

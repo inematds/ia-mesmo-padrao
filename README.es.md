@@ -23,6 +23,8 @@ Ese mismo día, una auditoría mostró que eso no bastaba. Codex tenía la regla
 
 Junto con las piezas vino una limpieza: la habilidad pasó a tener una sola plantilla, y la antigua se movió a una carpeta de historial donde ninguna IA la toma por error.
 
+En cada envío, el freno registra quién envió y qué versión de la regla estaba vigente, y la plantilla `modelos/github-padrao.yml` ejecuta la misma verificación en el servidor, por si alguien apaga el freno local.
+
 El kit reproduce el método a pequeña escala. Cada punto de entrada usa el texto de `kit/PADRAO.md` y ejecuta la misma verificación. Un mismo estándar significa preservar los hechos y la estructura acordada. Cada modelo conserva su forma de redactar.
 
 ### Solicitud para copiar

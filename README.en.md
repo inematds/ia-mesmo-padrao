@@ -23,6 +23,8 @@ An audit that same day found that Codex had published seven guides that fell out
 
 Along with these components came a cleanup: the skill now has a single template, and the old one moved to a history folder where no AI picks it up by mistake.
 
+On every push, the lock records who pushed and which rule version was in force, and the `modelos/github-padrao.yml` template runs the same check on the server, in case someone switches the local lock off.
+
 The kit reproduces the method on a small scale. Each entry point uses the text in `kit/PADRAO.md` and runs the same check. The shared standard keeps the facts and agreed structure intact while each model chooses its own wording.
 
 ### Prompt to copy

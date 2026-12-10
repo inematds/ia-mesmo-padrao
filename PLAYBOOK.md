@@ -40,6 +40,7 @@ modelos/AGENTS.md   Instrução inicial do Codex
 modelos/claude-settings.json  Liga o gancho no Claude Code
 modelos/codex-hooks.json      Liga o gancho no Codex
 modelos/bot-prompt.md        Prompt de bot de exemplo (usado pela conferência de drift)
+modelos/github-padrao.yml    A mesma conferência no servidor (GitHub Actions)
 tests/test_aviso.py  Testes do aviso
 tests/test_juntos.py Testes da trava, do gancho e do drift
 ```
@@ -131,6 +132,11 @@ cat .padrao-confere
 O arquivo `.padrao-confere` tem uma linha com o comando de conferência (neste repositório, a suíte de testes). Se a conferência reprovar, o push é barrado e o motivo aparece. A trava devolve a vez aos hooks locais que o repositório já tinha (como o do git-lfs). Para uma exceção consciente, use `PADRAO_LIBERA="<motivo>" git push`, que fica registrado em `.git/padrao-trava.log`.
 
 A trava só vale o que a conferência mede. No INEMA, a conferência antiga não olhava a estrutura nova do guia, e a trava deixaria passar guia errado: ela foi endurecida para medir o padrão inteiro. Duas regras evitam o mesmo buraco aqui: (1) cada item do `PADRAO.md` tem um teste em `.padrao-confere`; (2) a exceção (`PADRAO_LIBERA`, ou uma opção do tipo "pular conferência") vale só para uma lista fechada de casos antigos, nunca para trabalho novo. Quando o padrão mudar, deixe um modelo só: mova o antigo para uma pasta de histórico, para nenhuma IA copiá-lo por engano.
+
+**Cada envio deixa rastro.** Cada linha do `.git/padrao-trava.log` diz o resultado, quem enviou (`agente=claude`, `codex`, `humano`, ou o nome em `PADRAO_AGENTE` para qualquer outro agente), a versão da regra (`padrao=`, os 12 primeiros caracteres do hash do `kit/PADRAO.md`), o commit e, quando barra, o motivo. Uma entrega com hash diferente do `PADRAO.md` atual foi feita com a regra velha: é o sinal de sessão que precisa ser reaberta.
+
+**A mesma conferência no servidor.** A trava local pode ser desligada por quem controla a máquina, inclusive pela própria IA (`git config --unset core.hooksPath` ou `--no-verify`). Para fechar essa porta, copie `modelos/github-padrao.yml` para `.github/workflows/padrao.yml`: o GitHub roda o mesmo `.padrao-confere` em cada push e pull request. Para barrar o merge, ligue em Settings → Branches a regra da `main` com "Require status checks" e marque `padrao`. Este repositório usa o modelo.
+
 
 ## 7. Ligue o mesmo gancho nos dois terminais
 

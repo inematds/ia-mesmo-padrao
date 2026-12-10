@@ -44,6 +44,7 @@ modelos/AGENTS.md   Instrucción inicial de Codex
 modelos/claude-settings.json  Activa el gancho en Claude Code
 modelos/codex-hooks.json      Activa el gancho en Codex
 modelos/bot-prompt.md        Prompt de bot de ejemplo (lo usa la verificación de drift)
+modelos/github-padrao.yml    La misma verificación en el servidor (GitHub Actions)
 tests/test_aviso.py  Pruebas del aviso
 tests/test_juntos.py Pruebas del freno, del gancho y del drift
 ```
@@ -135,6 +136,11 @@ cat .padrao-confere
 El archivo `.padrao-confere` contiene una línea con el comando de verificación (en este repositorio, la suite de pruebas). Si la verificación falla, el push se bloquea y aparece el motivo. El freno permite que se ejecuten los hooks locales que ya tenía el repositorio (como el de git-lfs). Si decides hacer una excepción, usa `PADRAO_LIBERA="<motivo>" git push`. La excepción queda registrada en `.git/padrao-trava.log`.
 
 El freno solo vale lo que mide la verificación. En INEMA, la verificación antigua no miraba la estructura nueva de la guía, y el freno habría dejado pasar una guía incorrecta: se endureció para medir el estándar completo. Dos reglas evitan el mismo hueco aquí: (1) cada punto de `PADRAO.md` tiene una prueba en `.padrao-confere`; (2) la excepción (`PADRAO_LIBERA`, o cualquier opción de "saltar la verificación") vale solo para una lista cerrada de casos antiguos, nunca para trabajo nuevo. Cuando cambie el estándar, deja una sola plantilla: mueve la antigua a una carpeta de historial para que ninguna IA la copie por error.
+
+**Cada envío deja rastro.** Cada línea de `.git/padrao-trava.log` indica el resultado, quién envió (`agente=claude`, `codex`, `humano`, o el nombre en `PADRAO_AGENTE` para cualquier otro agente), la versión de la regla (`padrao=`, los 12 primeros caracteres del hash de `kit/PADRAO.md`), el commit y, cuando bloquea, el motivo. Una entrega con un hash distinto del `PADRAO.md` actual se hizo con la regla vieja: es la señal de una sesión que hay que reabrir.
+
+**La misma verificación en el servidor.** Quien controla la máquina puede apagar el freno local, incluida la propia IA (`git config --unset core.hooksPath` o `--no-verify`). Para cerrar esa puerta, copia `modelos/github-padrao.yml` a `.github/workflows/padrao.yml`: GitHub ejecuta el mismo `.padrao-confere` en cada push y pull request. Para bloquear el merge, activa en Settings → Branches una regla para `main` con "Require status checks" y marca `padrao`. Este repositorio usa la plantilla.
+
 
 ## 7. Activa el mismo gancho en ambas terminales
 

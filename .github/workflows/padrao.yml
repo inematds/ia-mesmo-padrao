@@ -1,0 +1,19 @@
+# Conferência do padrão no servidor (GitHub Actions): a mesma de .padrao-confere, fora da máquina do agente.
+# A trava local (kit/trava/pre-push) pode ser desligada; esta não. Copie para .github/workflows/padrao.yml.
+# Para barrar o merge, ligue em Settings → Branches → regra da main → "Require status checks" → "padrao".
+name: padrao
+on:
+  push:
+  pull_request:
+jobs:
+  padrao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Mesma conferência da trava local (.padrao-confere)
+        run: |
+          cmd=$(grep -v '^\s*#' .padrao-confere | head -1)
+          echo "conferência: $cmd · regra $(sha256sum kit/PADRAO.md | cut -c1-12)"
+          bash -c "$cmd"

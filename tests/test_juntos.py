@@ -48,6 +48,18 @@ class TravaTest(unittest.TestCase):
         self.assertEqual(self.push("exit 1", {"PADRAO_LIBERA": "teste"}).returncode, 0)
         self.assertIn("LIBERADO", (self.repo / ".git/padrao-trava.log").read_text())
 
+    def test_log_registra_agente_versao_e_motivo(self):
+        self.push("echo 'faltou a janela'; exit 1", {"PADRAO_AGENTE": "gemini"})
+        linha = (self.repo / ".git/padrao-trava.log").read_text().strip().splitlines()[-1]
+        self.assertIn("BARRADO agente=gemini padrao=", linha)
+        self.assertIn("commit=", linha)
+        self.assertIn('motivo="faltou a janela"', linha)
+
+    def test_servidor_roda_a_mesma_conferencia(self):
+        modelo = (RAIZ / "modelos/github-padrao.yml").read_text()
+        self.assertIn(".padrao-confere", modelo)
+        self.assertEqual(modelo, (RAIZ / ".github/workflows/padrao.yml").read_text())
+
     def test_hook_local_continua_rodando(self):
         local = self.repo / ".git/hooks/pre-push"
         local.write_text(f"#!/bin/sh\necho rodou > {self.tmp}/local.txt\n")
