@@ -56,9 +56,17 @@ El modo de bot usa la misma ejecución al recibir una solicitud local. Para cone
 2. 🤖 Claude genera el resultado y el programa lo verifica. Ejecuta `python3 kit/aviso.py claude kit/caso.json`.
 3. 🤖 Codex genera el resultado y el programa lo verifica. Ejecuta `python3 kit/aviso.py codex kit/caso.json`.
 4. ⚙️ El punto de entrada del bot usa la misma regla con el motor indicado. Ejecuta `python3 kit/aviso.py bot kit/caso.json --motor claude`. Cambia a `--motor codex` para probar la otra ruta.
-5. 🧠 Activa el freno en el push con `git config core.hooksPath kit/trava` y configura el comando de verificación en `.padrao-confere`.
-6. 🧠 Activa el mismo gancho en ambas terminales: `mkdir -p .claude .codex && cp modelos/claude-settings.json .claude/settings.json && cp modelos/codex-hooks.json .codex/hooks.json`. En Codex, apruébalo una vez con `/hooks`.
-7. ⚙️ La verificación de divergencias indica si alguna pieza se quedó atrás mediante `python3 kit/drift.py . --bot <prompt-do-bot>`.
+5. 🧠 Activa el freno en el push con `git config core.hooksPath kit/trava` y configura el comando de verificación en `.padrao-confere`. Después del próximo `git push`, el archivo `.git/padrao-trava.log` muestra la línea de la verificación: es la señal de que el freno está activo.
+6. 🧠 Activa el mismo gancho en ambas terminales y pon la regla en la raíz del proyecto. Los comandos de abajo solo copian lo que aún no existe; si ya tienes `.claude/settings.json` o `.codex/hooks.json`, une el bloque `hooks` del modelo a tu archivo en lugar de copiar:
+   ```bash
+   mkdir -p .claude .codex
+   [ -f CLAUDE.md ] || cp modelos/CLAUDE.md CLAUDE.md
+   [ -f AGENTS.md ] || cp modelos/AGENTS.md AGENTS.md
+   [ -f .claude/settings.json ] || cp modelos/claude-settings.json .claude/settings.json
+   [ -f .codex/hooks.json ] || cp modelos/codex-hooks.json .codex/hooks.json
+   ```
+   En Codex, apruébalo una vez con `/hooks`.
+7. ⚙️ La verificación de drift dice si alguna pieza quedó atrás. El kit trae un prompt de bot de ejemplo: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. La última línea debe ser "Terminei"; cada `[falta]` indica la pieza a corregir.
 8. 🧠 Lee el impacto y verifica que sea fiel a lo solicitado. La verificación local valida la estructura, el servicio, la ventana de tiempo y el canal de seguimiento. La fidelidad del resumen aún merece una revisión humana.
 9. ⚙️ Al cambiar el estándar, ejecuta `python3 -m unittest discover -s tests -v` y repite el mismo caso en los tres puntos de entrada. Los avisos de estado siguen [la regla compartida](kit/AVISOS.md).
 

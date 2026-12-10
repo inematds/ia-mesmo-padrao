@@ -56,9 +56,17 @@ Bot mode uses the same execution path when it receives input locally. To connect
 2. 🤖 Claude generates the output and the program checks it. Run `python3 kit/aviso.py claude kit/caso.json`.
 3. 🤖 Codex generates the output and the program checks it. Run `python3 kit/aviso.py codex kit/caso.json`.
 4. ⚙️ The bot entry point uses the same rule with the specified engine. Run `python3 kit/aviso.py bot kit/caso.json --motor claude`. Switch to `--motor codex` to verify the other route.
-5. 🧠 Enable the push lock with `git config core.hooksPath kit/trava` and set the check command in `.padrao-confere`.
-6. 🧠 Enable the same hook in both terminals: `mkdir -p .claude .codex && cp modelos/claude-settings.json .claude/settings.json && cp modelos/codex-hooks.json .codex/hooks.json`. In Codex, approve the hook once with `/hooks`.
-7. ⚙️ Run `python3 kit/drift.py . --bot <prompt-do-bot>` to check whether any component has fallen behind.
+5. 🧠 Enable the push lock with `git config core.hooksPath kit/trava` and set the check command in `.padrao-confere`. After the next `git push`, the file `.git/padrao-trava.log` shows the check line: that is the sign the lock is on.
+6. 🧠 Enable the same hook in both terminals and put the rule at the project root. The commands below only copy what does not exist yet; if you already have `.claude/settings.json` or `.codex/hooks.json`, merge the template's `hooks` block into your file instead of copying:
+   ```bash
+   mkdir -p .claude .codex
+   [ -f CLAUDE.md ] || cp modelos/CLAUDE.md CLAUDE.md
+   [ -f AGENTS.md ] || cp modelos/AGENTS.md AGENTS.md
+   [ -f .claude/settings.json ] || cp modelos/claude-settings.json .claude/settings.json
+   [ -f .codex/hooks.json ] || cp modelos/codex-hooks.json .codex/hooks.json
+   ```
+   In Codex, approve the hook once with `/hooks`.
+7. ⚙️ The drift check tells you if any piece fell behind. The kit includes a sample bot prompt: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. The last line should be "Terminei"; each `[falta]` names the piece to fix.
 8. 🧠 Read the impact statement and check that it reflects the request accurately. The local check validates the structure, the service, the maintenance window and the channel for updates. A person still needs to check that the summary accurately reflects the request.
 9. ⚙️ When you change the standard, run `python3 -m unittest discover -s tests -v` and repeat the same case through all three entry points. Status notices follow [the shared rule](kit/AVISOS.md).
 

@@ -80,8 +80,8 @@ In a new project without instruction files, copy both templates. In a project th
 Run the commands below from the root of the clone to try both entry points. In another project, also copy the `kit/` directory to the root or update the references in both templates to point to your rule. Restart the interactive sessions and ask each to show the four fields before creating the notice.
 
 ```bash
-cp -n modelos/CLAUDE.md CLAUDE.md
-cp -n modelos/AGENTS.md AGENTS.md
+[ -f CLAUDE.md ] || cp modelos/CLAUDE.md CLAUDE.md
+[ -f AGENTS.md ] || cp modelos/AGENTS.md AGENTS.md
 python3 kit/aviso.py claude kit/caso.json
 python3 kit/aviso.py codex kit/caso.json
 ```

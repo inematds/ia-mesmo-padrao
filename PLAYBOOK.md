@@ -78,8 +78,8 @@ Em um projeto novo sem arquivos de instrução, copie os dois modelos. Em um pro
 Rode os comandos abaixo na raiz do clone para experimentar as duas entradas. Em outro projeto, copie também a pasta `kit/` para a raiz ou adapte a referência dos dois modelos ao local da sua regra. Reinicie as sessões interativas e peça que mostrem os quatro campos antes de criar o aviso.
 
 ```bash
-cp -n modelos/CLAUDE.md CLAUDE.md
-cp -n modelos/AGENTS.md AGENTS.md
+[ -f CLAUDE.md ] || cp modelos/CLAUDE.md CLAUDE.md
+[ -f AGENTS.md ] || cp modelos/AGENTS.md AGENTS.md
 python3 kit/aviso.py claude kit/caso.json
 python3 kit/aviso.py codex kit/caso.json
 ```

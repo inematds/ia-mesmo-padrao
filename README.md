@@ -56,9 +56,17 @@ O modo de bot usa a mesma execução chamada por um recebimento local. Para cone
 2. 🤖 O Claude gera e o programa confere. Rode `python3 kit/aviso.py claude kit/caso.json`.
 3. 🤖 O Codex gera e o programa confere. Rode `python3 kit/aviso.py codex kit/caso.json`.
 4. ⚙️ A entrada do bot usa a mesma regra com o motor indicado. Rode `python3 kit/aviso.py bot kit/caso.json --motor claude`. Troque por `--motor codex` para provar a outra rota.
-5. 🧠 Você liga a trava no push: `git config core.hooksPath kit/trava` e o comando de conferência em `.padrao-confere`.
-6. 🧠 Você liga o mesmo gancho nos dois terminais: `mkdir -p .claude .codex && cp modelos/claude-settings.json .claude/settings.json && cp modelos/codex-hooks.json .codex/hooks.json`. No Codex, aprove o gancho uma vez com `/hooks`.
-7. ⚙️ A conferência de drift diz se alguma peça ficou para trás: `python3 kit/drift.py . --bot <prompt-do-bot>`.
+5. 🧠 Você liga a trava no push: `git config core.hooksPath kit/trava` e o comando de conferência em `.padrao-confere`. Depois do próximo `git push`, o arquivo `.git/padrao-trava.log` mostra a linha da conferência: é o sinal de que a trava está ligada.
+6. 🧠 Você liga o mesmo gancho nos dois terminais e põe a regra na raiz do projeto. Os comandos abaixo só copiam o que ainda não existe; se você já tem `.claude/settings.json` ou `.codex/hooks.json`, junte o bloco `hooks` do modelo ao seu arquivo em vez de copiar:
+   ```bash
+   mkdir -p .claude .codex
+   [ -f CLAUDE.md ] || cp modelos/CLAUDE.md CLAUDE.md
+   [ -f AGENTS.md ] || cp modelos/AGENTS.md AGENTS.md
+   [ -f .claude/settings.json ] || cp modelos/claude-settings.json .claude/settings.json
+   [ -f .codex/hooks.json ] || cp modelos/codex-hooks.json .codex/hooks.json
+   ```
+   No Codex, aprove o gancho uma vez com `/hooks`.
+7. ⚙️ A conferência de drift diz se alguma peça ficou para trás. O kit traz um prompt de bot de exemplo: `python3 kit/drift.py . --bot modelos/bot-prompt.md`. A última linha deve ser "Terminei"; cada `[falta]` diz qual peça corrigir.
 8. 🧠 Você lê o impacto e confere se ele é fiel ao pedido. A checagem local valida a estrutura, o serviço, a janela e o canal de acompanhamento. A fidelidade do resumo ainda merece revisão humana.
 9. ⚙️ Ao alterar o padrão, rode `python3 -m unittest discover -s tests -v` e repita o mesmo caso nas três entradas. Os avisos de estado seguem [a regra compartilhada](kit/AVISOS.md).
 
