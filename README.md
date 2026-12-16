@@ -8,7 +8,7 @@ Português · [English](README.en.md) · [Español](README.es.md)
 
 Você usa Claude, Codex e um bot no mesmo trabalho e quer que os três entreguem igual. Escrever a regra uma vez é o começo, mas não basta: este kit junta a regra com uma trava no push e um gancho nos comandos, que valem para os três. Uma conferência mostra quando uma das peças ficou para trás. O exercício cria um aviso de manutenção, e você pode testar tudo localmente.
 
-[Leia o guia](https://inematds.github.io/ia-mesmo-padrao/guia/) · [Construa do zero](PLAYBOOK.md)
+[Leia o guia](https://inematds.github.io/ia-mesmo-padrao/guia/) · [Construa do zero](PLAYBOOK.md) · [Vídeo explicativo](https://www.youtube.com/watch?v=1mVuE9t3RU0)
 
 ### Como o Nei fez no INEMA
 

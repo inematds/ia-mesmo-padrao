@@ -8,7 +8,7 @@
 
 You use Claude, Codex and a bot for the same work, and you want all three to deliver to the same standard. Writing the rule once is the first step. This kit pairs that rule with a push lock and a command hook that apply to all three. A check shows when any component has fallen behind. The exercise creates a maintenance notice, and you can test everything locally.
 
-[Read the guide](https://inematds.github.io/ia-mesmo-padrao/guia/en/) · [Build it from scratch](PLAYBOOK.en.md)
+[Read the guide](https://inematds.github.io/ia-mesmo-padrao/guia/en/) · [Build it from scratch](PLAYBOOK.en.md) · [Explainer video (audio in Portuguese)](https://www.youtube.com/watch?v=1mVuE9t3RU0)
 
 ### How Nei did it at INEMA
 
