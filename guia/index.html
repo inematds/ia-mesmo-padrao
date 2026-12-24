@@ -311,7 +311,7 @@
 </div></header>
 <main>
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">Em uma frase</p>
+  <p class="kicker">Para que serve este kit</p>
   <p class="frase"><strong>Você usa Claude, Codex e um bot no mesmo trabalho e quer que os três entreguem igual.</strong> Escrever a regra uma vez é o começo, mas não basta: este kit junta a regra com uma trava no push (o envio do trabalho para o GitHub) e um gancho nos comandos (uma checagem antes de cada comando), que valem para os três. Uma conferência mostra quando uma das peças ficou para trás. O exercício cria um aviso de manutenção, e você pode testar tudo no seu computador.</p>
 </div></div></section>
 <section id="quem"><div class="wrap"><p class="kicker">Para quem</p><h2>Você já pede trabalho em mais de um lugar?</h2>
@@ -353,6 +353,36 @@
 <section id="precisa"><div class="wrap"><p class="kicker">Antes de instalar</p><h2>Comece pequeno, com uma tarefa que você conhece</h2>
   <div class="cartoes3"><article class="bloco"><h3>Uma tarefa de cada vez</h3><p>Escolha um aviso, um relatório curto ou uma resposta que sua equipe envia sempre.</p></article><article class="bloco"><h3>Um exemplo esperado</h3><p>Guarde um pedido e uma saída de referência. Compare quando trocar de ferramenta.</p></article><article class="bloco"><h3>Uma decisão humana</h3><p>Confira os pontos que exigem interpretação e defina quem dá a palavra final para publicar.</p></article></div>
 </div></section>
+<section id="kit"><div class="wrap">
+<p class="kicker">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para fazer Claude, Codex e bot seguirem a mesma regra, com conferência antes da entrega e aviso quando uma peça fica para trás. Para isso, você recebe tudo o que está na lista abaixo. O kit é grátis e fica numa pasta só. Precisa de Python 3.10 ou mais recente e git; gerar avisos com IA usa a sua conta do Claude ou do Codex.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Regra do aviso</strong><span>define as quatro linhas do aviso de manutenção e o que deve ser copiado sem mudar.</span></div></li>
+<li><div><strong>Regra de retorno</strong><span>orienta a IA a dizer se terminou ou falhou, o que falta e com quem fica cada pendência.</span></div></li>
+<li><div><strong>Gerador e conferidor de avisos</strong><span>pede o aviso ao Claude ou ao Codex e só entrega se formato, serviço, janela e canal estiverem certos.</span></div></li>
+<li><div><strong>Trava no push</strong><span>roda a sua conferência antes do envio ao GitHub, barra se ela reprovar e registra quem enviou.</span></div></li>
+<li><div><strong>Gancho nos comandos</strong><span>confere cada comando do Claude e do Codex e barra os da lista, como apagar a pasta inteira do usuário.</span></div></li>
+<li><div><strong>Conferência das peças</strong><span>mostra se falta ligar a regra, o gancho ou a trava, e se o texto do bot aponta as regras.</span></div></li>
+<li><div><strong>Auditoria</strong><span>aponta peças em falta, liberações excepcionais e conferências além do tempo no registro da trava; não verifica aprovação humana.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Modelos para ligar tudo</strong><span>trazem textos e ajustes prontos para Claude, Codex e bot, e a mesma conferência para rodar no GitHub.</span></div></li>
+<li><div><strong>Caso de exemplo</strong><span>traz um pedido fictício de manutenção para você testar e comparar com uma resposta de referência.</span></div></li>
+<li><div><strong>Respostas de demonstração</strong><span>mostram avisos do Claude, do Codex e do bot para o mesmo pedido, e uma falha barrada.</span></div></li>
+<li><div><strong>Playbook</strong><span>ensina a montar o método passo a passo, com pedidos prontos para a IA e o que conferir.</span></div></li>
+<li><div><strong>Testes automáticos</strong><span>conferem o aviso, a trava, o gancho e a auditoria no seu computador, sem chamar a IA.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Na prática</p><h2>Peça para sua IA mostrar o caso antes de adaptar</h2>
   <ol class="tres"><li>Abra o Claude Code ou o Codex em uma pasta sua.</li><li>Copie o pedido abaixo. Leia a explicação e veja a checagem de exemplo.</li><li>Com o seu sim, faça a mesma prova para uma tarefa sua.</li></ol>

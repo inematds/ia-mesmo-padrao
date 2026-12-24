@@ -311,7 +311,7 @@
 </div></header>
 <main>
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">En una frase</p>
+  <p class="kicker">Para qué sirve este kit</p>
   <p class="frase"><strong>Usas Claude, Codex y un bot en el mismo trabajo y quieres que los tres entreguen resultados con el mismo criterio.</strong> Escribir la regla una sola vez es el primer paso, pero no basta: este kit combina la regla con un freno en el push (el envío del trabajo a GitHub) y un gancho en los comandos (un control antes de cada comando) que se aplican a los tres. Una verificación muestra cuándo una de las piezas se quedó desactualizada. El ejercicio genera un aviso de mantenimiento y puedes probar todo en tu computadora.</p>
 </div></div></section>
 <section id="quem"><div class="wrap"><p class="kicker">Para quién</p><h2>¿Ya pides trabajo por más de un canal?</h2>
@@ -353,6 +353,36 @@
 <section id="precisa"><div class="wrap"><p class="kicker">Antes de instalar</p><h2>Empieza con una tarea pequeña que ya conozcas</h2>
   <div class="cartoes3"><article class="bloco"><h3>Una tarea a la vez</h3><p>Elige un aviso, un informe breve o una respuesta que tu equipo envíe con frecuencia.</p></article><article class="bloco"><h3>Un ejemplo del resultado esperado</h3><p>Guarda una solicitud y un resultado de referencia. Úsalos para comparar cuando cambies de herramienta.</p></article><article class="bloco"><h3>Una decisión humana</h3><p>Revisa los puntos que requieren interpretación y define quién toma la decisión final de publicar.</p></article></div>
 </div></section>
+<section id="kit"><div class="wrap">
+<p class="kicker">Qué incluye el kit</p>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a aplicar la misma regla en Claude, Codex y el bot, con una verificación antes de la entrega y un aviso cuando alguna pieza queda desactualizada. Para eso, recibes todo lo que está en la lista de abajo. El kit es gratis y está en una sola carpeta. Necesitas Python 3.10 o una versión posterior y Git. Para generar avisos con IA, usas tu cuenta de Claude o de Codex.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Las piezas principales</h3>
+<ul class="lista sim">
+<li><div><strong>Regla del aviso</strong><span>define las cuatro líneas del aviso de mantenimiento y qué debes copiar tal como está.</span></div></li>
+<li><div><strong>Regla para devolver resultados (en portugués)</strong><span>indica a la IA que diga si terminó o si hubo un fallo, qué falta y quién se encarga de cada pendiente.</span></div></li>
+<li><div><strong>Generador y verificador de avisos</strong><span>solicita el aviso a Claude o Codex y lo entrega solo si el formato, el servicio, la ventana de mantenimiento y el canal de seguimiento son correctos.</span></div></li>
+<li><div><strong>Freno en el push</strong><span>ejecuta tu verificación antes del envío a GitHub, bloquea el envío si la verificación falla y registra quién lo hizo.</span></div></li>
+<li><div><strong>Gancho en los comandos</strong><span>verifica cada comando de Claude y Codex y bloquea los que están en la lista, como borrar toda la carpeta del usuario.</span></div></li>
+<li><div><strong>Verificación de las piezas</strong><span>muestra si falta activar la regla, el gancho o el freno, y si el texto del bot hace referencia a las reglas.</span></div></li>
+<li><div><strong>Auditoría</strong><span>señala las piezas que faltan y muestra los permisos excepcionales y las verificaciones que superaron el tiempo límite, según el registro del freno. No comprueba si hubo aprobación humana ni detecta todos los envíos que se saltaron el freno.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué incluye el kit</h3>
+<ul class="lista sim">
+<li><div><strong>Plantillas para conectar todas las piezas</strong><span>incluyen textos y ajustes listos para Claude, Codex y el bot, además de la misma verificación para ejecutarla en GitHub.</span></div></li>
+<li><div><strong>Caso de ejemplo</strong><span>incluye una solicitud ficticia de mantenimiento para que hagas una prueba y compares el resultado con una respuesta de referencia.</span></div></li>
+<li><div><strong>Respuestas de demostración</strong><span>muestran los avisos de Claude, Codex y el bot para la misma solicitud, además de un ejemplo de un envío bloqueado.</span></div></li>
+<li><div><strong>Playbook</strong><span>te enseña a configurar el método paso a paso, con solicitudes listas para usar con la IA e indicaciones sobre qué verificar.</span></div></li>
+<li><div><strong>Pruebas automáticas</strong><span>verifican el aviso, el freno, el gancho y la auditoría en tu computadora sin consultar a la IA.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">En la práctica</p><h2>Pídele a tu IA que te muestre el ejemplo antes de adaptarlo</h2>
   <ol class="tres"><li>Abre Claude Code o Codex en una carpeta tuya.</li><li>Copia la solicitud de abajo. Lee la explicación y mira la comprobación de ejemplo.</li><li>Una vez que des tu aprobación, haz la misma prueba con una tarea tuya.</li></ol>

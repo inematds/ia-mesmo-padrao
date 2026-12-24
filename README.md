@@ -31,6 +31,28 @@ O kit reproduz o método em escala pequena. Cada entrada usa o texto de `kit/PAD
 
 > Leia este README e o PLAYBOOK.md. Explique como a mesma regra, a mesma trava e o mesmo gancho chegam ao Claude, ao Codex e ao bot. Mostre o aviso de exemplo e o que a conferência consegue medir. Espere meu sim antes de instalar ou editar algo. Com meu sim, rode os testes e mostre onde eu poderia aplicar o método em uma tarefa recorrente minha.
 
+## O que vem no kit
+
+Este kit serve para fazer Claude, Codex e bot seguirem a mesma regra, com conferência antes da entrega e aviso quando uma peça fica para trás. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Regra do aviso](kit/PADRAO.md)**: define as quatro linhas do aviso de manutenção e o que deve ser copiado sem mudar.
+- **[Regra de retorno](kit/AVISOS.md)**: orienta a IA a dizer se terminou ou falhou, o que falta e com quem fica cada pendência.
+- **[Gerador e conferidor de avisos](kit/aviso.py)**: pede o aviso ao Claude ou ao Codex e só entrega se formato, serviço, janela e canal estiverem certos.
+- **[Trava no push](kit/trava/pre-push)**: roda a sua conferência antes do envio ao GitHub, barra se ela reprovar e registra quem enviou.
+- **[Gancho nos comandos](kit/gancho.py)**: confere cada comando do Claude e do Codex e barra os da lista, como apagar a pasta inteira do usuário.
+- **[Conferência das peças](kit/drift.py)**: mostra se falta ligar a regra, o gancho ou a trava, e se o texto do bot aponta as regras.
+- **[Auditoria](kit/auditar.py)**: aponta peças em falta, liberações excepcionais e conferências além do tempo no registro da trava; não verifica aprovação humana.
+
+**O que vem junto**
+
+- **[Modelos para ligar tudo](modelos)**: trazem textos e ajustes prontos para Claude, Codex e bot, e a mesma conferência para rodar no GitHub.
+- **[Caso de exemplo](kit/caso.json)**: traz um pedido fictício de manutenção para você testar e comparar com uma resposta de referência.
+- **[Respostas de demonstração](provas)**: mostram avisos do Claude, do Codex e do bot para o mesmo pedido, e uma falha barrada.
+- **[Playbook](PLAYBOOK.md)**: ensina a montar o método passo a passo, com pedidos prontos para a IA e o que conferir.
+- **[Testes automáticos](tests)**: conferem o aviso, a trava, o gancho e a auditoria no seu computador, sem chamar a IA.
+
 ## Instalação técnica
 
 Requer Python 3.10 ou mais recente e git. A verificação local usa a biblioteca padrão, sem dependências externas. Para gerar com IA, instale e autentique as CLIs `claude` e `codex` nas suas contas. O kit é gratuito; o uso das CLIs depende da sua conta. Nenhum serviço de mensagens é necessário no exercício.

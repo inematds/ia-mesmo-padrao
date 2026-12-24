@@ -31,6 +31,28 @@ The kit reproduces the method on a small scale. Each entry point uses the text i
 
 > Read this README and PLAYBOOK.md. Explain how Claude, Codex and the bot use the same rule, the same lock and the same hook. Show the example notice and what the check can measure. Wait for me to say yes before installing or editing anything. Once I say yes, run the tests and show me where I could apply the method to one of my recurring tasks.
 
+## What’s in the kit
+
+This kit helps you make Claude, Codex and the bot follow the same rule, check the result before delivery, and see when a piece is out of date. Here’s what you get:
+
+**The main pieces**
+
+- **[The notice rule](kit/PADRAO.md)**: defines the four lines of the maintenance notice and what must be copied exactly.
+- **[The reporting rule (in Portuguese)](kit/AVISOS.md)**: tells the AI to report whether the task succeeded or failed, what still needs to be done, and who is responsible for each open item.
+- **[Notice generator and checker](kit/aviso.py)**: asks Claude or Codex to write the notice and returns it only if the format, service name, maintenance window and channel for updates are correct.
+- **[Lock on the push](kit/trava/pre-push)**: runs your check before sending work to GitHub, blocks the push if the check fails, and logs who ran the push.
+- **[Command hook](kit/gancho.py)**: checks every command from Claude and Codex and blocks listed commands, such as one that would delete the user's entire home directory.
+- **[Setup check](kit/drift.py)**: shows whether the rule, command hook or lock still needs to be set up and whether the bot's instructions point to the rules.
+- **[Audit](kit/auditar.py)**: flags missing pieces, exceptions allowed by the lock, and checks that timed out, using the lock's log for the exceptions and timeouts. It does not verify human approval or detect every push that bypassed the lock.
+
+**What's included**
+
+- **[Setup templates](modelos)**: provide ready-to-use instructions and settings for Claude, Codex and the bot, along with the same check to run on GitHub.
+- **[Sample request](kit/caso.json)**: gives you a fictional maintenance request to test and a reference response to compare against.
+- **[Sample responses](provas)**: show notices from Claude, Codex and the bot for the same request, plus an example of a failed check that blocked the result.
+- **[Playbook](PLAYBOOK.en.md)**: walks you through setting up the method, with ready-to-use AI prompts and guidance on what to check.
+- **[Automated tests](tests)**: test the notice, lock, command hook and audit on your computer without calling the AI.
+
 ## Technical setup
 
 Requires Python 3.10 or later and Git. The local check uses only the standard library. To generate output with AI, install the `claude` and `codex` CLIs and sign in to your accounts. The kit is free, and CLI access depends on your account. The exercise requires no messaging service.

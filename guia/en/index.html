@@ -311,7 +311,7 @@
 </div></header>
 <main>
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">In one sentence</p>
+  <p class="kicker">What this kit is for</p>
   <p class="frase"><strong>You use Claude, Codex and a bot for the same work and want all three to deliver consistent results.</strong> Writing the rule once is the first step. This kit pairs it with a lock on the push (sending your work to GitHub) and a command hook (a check before each command) that apply to all three. A check shows when one part is out of date. The exercise creates a maintenance notice, and you can test everything on your computer.</p>
 </div></div></section>
 <section id="quem"><div class="wrap"><p class="kicker">Who it's for</p><h2>Do you already send requests through more than one channel?</h2>
@@ -353,6 +353,36 @@
 <section id="precisa"><div class="wrap"><p class="kicker">Before you install</p><h2>Start small with a task you know</h2>
   <div class="cartoes3"><article class="bloco"><h3>One task at a time</h3><p>Choose a notice, a short report or a reply that your team sends regularly.</p></article><article class="bloco"><h3>An example of the expected result</h3><p>Save a request and a reference output. Compare results when you switch tools.</p></article><article class="bloco"><h3>A human decision</h3><p>Review the points that require judgment and decide who gives final approval to publish.</p></article></div>
 </div></section>
+<section id="kit"><div class="wrap">
+<p class="kicker">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you make Claude, Codex and the bot follow the same rule, check the result before delivery, and see when a piece is out of date. You get everything in the list below. The kit is free and comes in a single folder. It requires Python 3.10 or later and Git. To generate notices with AI, you use your Claude or Codex account.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The main pieces</h3>
+<ul class="lista sim">
+<li><div><strong>The notice rule</strong><span>defines the four lines of the maintenance notice and what must be copied exactly.</span></div></li>
+<li><div><strong>The reporting rule (in Portuguese)</strong><span>tells the AI to report whether the task succeeded or failed, what still needs to be done, and who is responsible for each open item.</span></div></li>
+<li><div><strong>Notice generator and checker</strong><span>asks Claude or Codex to write the notice and returns it only if the format, service name, maintenance window and channel for updates are correct.</span></div></li>
+<li><div><strong>Lock on the push</strong><span>runs your check before sending work to GitHub, blocks the push if the check fails, and logs who ran the push.</span></div></li>
+<li><div><strong>Command hook</strong><span>checks every command from Claude and Codex and blocks listed commands, such as one that would delete the user's entire home directory.</span></div></li>
+<li><div><strong>Setup check</strong><span>shows whether the rule, command hook or lock still needs to be set up and whether the bot's instructions point to the rules.</span></div></li>
+<li><div><strong>Audit</strong><span>flags missing pieces, exceptions allowed by the lock, and checks that timed out, using the lock's log for the exceptions and timeouts. It does not verify human approval or detect every push that bypassed the lock.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What's included</h3>
+<ul class="lista sim">
+<li><div><strong>Setup templates</strong><span>provide ready-to-use instructions and settings for Claude, Codex and the bot, along with the same check to run on GitHub.</span></div></li>
+<li><div><strong>Sample request</strong><span>gives you a fictional maintenance request to test and a reference response to compare against.</span></div></li>
+<li><div><strong>Sample responses</strong><span>show notices from Claude, Codex and the bot for the same request, plus an example of a failed check that blocked the result.</span></div></li>
+<li><div><strong>Playbook</strong><span>walks you through setting up the method, with ready-to-use AI prompts and guidance on what to check.</span></div></li>
+<li><div><strong>Automated tests</strong><span>test the notice, lock, command hook and audit on your computer without calling the AI.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Try it</p><h2>Ask your AI to show you the example before adapting it</h2>
   <ol class="tres"><li>Open Claude Code or Codex in a folder of your own.</li><li>Copy the prompt below. Read the explanation and see the example check.</li><li>Once you give the go-ahead, run the same test on a task of your own.</li></ol>

@@ -31,6 +31,28 @@ El kit reproduce el método a pequeña escala. Cada punto de entrada usa el text
 
 > Lee este README y el PLAYBOOK.es.md. Explica cómo llegan la misma regla, el mismo freno y el mismo gancho a Claude, Codex y el bot. Muestra el aviso de ejemplo y lo que puede medir la verificación. Espera mi confirmación antes de instalar o editar algo. Cuando te confirme, ejecuta las pruebas y muéstrame dónde podría aplicar el método en una de mis tareas recurrentes.
 
+## Qué incluye el kit
+
+Este kit te ayuda a aplicar la misma regla en Claude, Codex y el bot, con una verificación antes de la entrega y un aviso cuando alguna pieza queda desactualizada. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Regla del aviso](kit/PADRAO.md)**: define las cuatro líneas del aviso de mantenimiento y qué debes copiar tal como está.
+- **[Regla para devolver resultados (en portugués)](kit/AVISOS.md)**: indica a la IA que diga si terminó o si hubo un fallo, qué falta y quién se encarga de cada pendiente.
+- **[Generador y verificador de avisos](kit/aviso.py)**: solicita el aviso a Claude o Codex y lo entrega solo si el formato, el servicio, la ventana de mantenimiento y el canal de seguimiento son correctos.
+- **[Freno en el push](kit/trava/pre-push)**: ejecuta tu verificación antes del envío a GitHub, bloquea el envío si la verificación falla y registra quién lo hizo.
+- **[Gancho en los comandos](kit/gancho.py)**: verifica cada comando de Claude y Codex y bloquea los que están en la lista, como borrar toda la carpeta del usuario.
+- **[Verificación de las piezas](kit/drift.py)**: muestra si falta activar la regla, el gancho o el freno, y si el texto del bot hace referencia a las reglas.
+- **[Auditoría](kit/auditar.py)**: señala las piezas que faltan y muestra los permisos excepcionales y las verificaciones que superaron el tiempo límite, según el registro del freno. No comprueba si hubo aprobación humana ni detecta todos los envíos que se saltaron el freno.
+
+**Qué incluye el kit**
+
+- **[Plantillas para conectar todas las piezas](modelos)**: incluyen textos y ajustes listos para Claude, Codex y el bot, además de la misma verificación para ejecutarla en GitHub.
+- **[Caso de ejemplo](kit/caso.json)**: incluye una solicitud ficticia de mantenimiento para que hagas una prueba y compares el resultado con una respuesta de referencia.
+- **[Respuestas de demostración](provas)**: muestran los avisos de Claude, Codex y el bot para la misma solicitud, además de un ejemplo de un envío bloqueado.
+- **[Playbook](PLAYBOOK.es.md)**: te enseña a configurar el método paso a paso, con solicitudes listas para usar con la IA e indicaciones sobre qué verificar.
+- **[Pruebas automáticas](tests)**: verifican el aviso, el freno, el gancho y la auditoría en tu computadora sin consultar a la IA.
+
 ## Instalación técnica
 
 Requiere Python 3.10 o posterior y git. La verificación local usa la biblioteca estándar, sin dependencias externas. Para generar contenido con IA, instala las CLI `claude` y `codex` e inicia sesión con tus cuentas. El kit es gratuito y el uso de las CLI depende de tu cuenta. El ejercicio se puede hacer sin un servicio de mensajería.
