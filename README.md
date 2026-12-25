@@ -31,6 +31,14 @@ O kit reproduz o método em escala pequena. Cada entrada usa o texto de `kit/PAD
 
 > Leia este README e o PLAYBOOK.md. Explique como a mesma regra, a mesma trava e o mesmo gancho chegam ao Claude, ao Codex e ao bot. Mostre o aviso de exemplo e o que a conferência consegue medir. Espere meu sim antes de instalar ou editar algo. Com meu sim, rode os testes e mostre onde eu poderia aplicar o método em uma tarefa recorrente minha.
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e os testes no seu computador não gastam IA. Para gerar avisos, você precisa de conta no Claude ou no Codex. Com login de assinatura, o uso sai do limite do plano, sem cobrança por aviso. Confira o preço no site oficial.
+
+- **🧠 IA:** Claude ou Codex escreve o aviso de quatro linhas, também quando o pedido vem do bot. Cada aviso gerado gasta um pouco do limite do seu plano.
+- **⚙️ Programa, sem IA:** Conferência do aviso, testes, trava no push, gancho nos comandos e auditoria rodam em Python e git, sem gastar IA.
+- **🔌 Serviço externo:** O kit não pede chave de API de IA. A conferência no GitHub é opcional e usa os limites da sua conta; confira o preço no site oficial.
+
 ## O que vem no kit
 
 Este kit serve para fazer Claude, Codex e bot seguirem a mesma regra, com conferência antes da entrega e aviso quando uma peça fica para trás. Para isso, você recebe:

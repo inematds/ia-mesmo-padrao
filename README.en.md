@@ -31,6 +31,14 @@ The kit reproduces the method on a small scale. Each entry point uses the text i
 
 > Read this README and PLAYBOOK.md. Explain how Claude, Codex and the bot use the same rule, the same lock and the same hook. Show the example notice and what the check can measure. Wait for me to say yes before installing or editing anything. Once I say yes, run the tests and show me where I could apply the method to one of my recurring tasks.
 
+## How much it costs
+
+The guide and the kit are free, and the tests on your computer don't use any AI. To generate notices, you need a Claude or Codex account. With a subscription login, usage counts against your plan's limit, with no charge per notice. Check the price on the official site.
+
+- **🧠 AI:** Claude or Codex writes the four-line notice, including when the request comes from the bot. Each notice generated uses a little of your plan's limit.
+- **⚙️ Software, no AI:** The notice check, tests, lock on the push, command hook and audit run on Python and git, without using any AI.
+- **🔌 External service:** The kit doesn't ask for an AI API key. The check on GitHub is optional and uses your account's limits; check the price on the official site.
+
 ## What’s in the kit
 
 This kit helps you make Claude, Codex and the bot follow the same rule, check the result before delivery, and see when a piece is out of date. Here’s what you get:

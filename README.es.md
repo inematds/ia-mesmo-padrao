@@ -31,6 +31,14 @@ El kit reproduce el método a pequeña escala. Cada punto de entrada usa el text
 
 > Lee este README y el PLAYBOOK.es.md. Explica cómo llegan la misma regla, el mismo freno y el mismo gancho a Claude, Codex y el bot. Muestra el aviso de ejemplo y lo que puede medir la verificación. Espera mi confirmación antes de instalar o editar algo. Cuando te confirme, ejecuta las pruebas y muéstrame dónde podría aplicar el método en una de mis tareas recurrentes.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y las pruebas en tu computadora no gastan IA. Para generar avisos, necesitas una cuenta en Claude o en Codex. Con inicio de sesión de suscripción, el uso sale del límite del plan, sin cobro por aviso. Consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Claude o Codex escribe el aviso de cuatro líneas, también cuando la solicitud viene del bot. Cada aviso generado gasta un poco del límite de tu plan.
+- **⚙️ Programa, sin IA:** La verificación del aviso, las pruebas, el freno en el push, el gancho en los comandos y la auditoría corren en Python y git, sin gastar IA.
+- **🔌 Servicio externo:** El kit no pide clave de API de IA. La verificación en GitHub es opcional y usa los límites de tu cuenta; consulta el precio en el sitio oficial.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a aplicar la misma regla en Claude, Codex y el bot, con una verificación antes de la entrega y un aviso cuando alguna pieza queda desactualizada. Para eso, recibes lo siguiente:
